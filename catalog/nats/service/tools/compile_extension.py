@@ -8,12 +8,14 @@ import copy
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tooling" / "common"))
 from serialization import read_document, write_yaml
 
 

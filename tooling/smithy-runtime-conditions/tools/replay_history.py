@@ -7,9 +7,11 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any, Optional
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 from serialization import read_document, write_yaml
 
 

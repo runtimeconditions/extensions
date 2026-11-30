@@ -1,9 +1,7 @@
 """Runtime Conditions document serialization with YAML as the first-party format.
 
-Canonical copy. Every extension's tools/serialization.py is a thin shim
-that loads this module - see this repo's README for why. This is the
-NATS extension's version of the file, which was the most recently
-updated copy at dedup time.
+This is the only copy. A script outside this folder puts `tooling/common` on
+`sys.path` and imports this module directly.
 """
 
 from __future__ import annotations

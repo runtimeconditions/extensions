@@ -6,9 +6,11 @@ from __future__ import annotations
 import argparse
 import ast
 import re
+import sys
 from pathlib import Path
 from typing import Any, Iterable
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tooling" / "common"))
 from serialization import read_document
 
 

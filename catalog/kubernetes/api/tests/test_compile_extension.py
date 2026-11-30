@@ -8,6 +8,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
+sys.path.insert(0, str(ROOT.parents[2] / "tooling" / "common"))
 
 from compile_extension import build_outputs, profile_operation, resource_families  # noqa: E402
 from serialization import read_document  # noqa: E402
