@@ -92,3 +92,12 @@ bring:
   `languages` in `toolchain.lock.yaml`;
 - manifest and release schema support for the new language, and a catalog entry
   in `packages.yaml` once the language is generated in CI.
+
+## Attributed authors
+
+We will only accept commits that are attributed as authored by real humans.
+The reason for this is that we can only accept code from those who can be 
+responsible and accountable for their work. While it may be tempting, or
+default behavior in some environments, to credit a coding agent as a co-
+author, an agent has no capacity for accountability, and therefore cannot be
+accepted as a commit author.
