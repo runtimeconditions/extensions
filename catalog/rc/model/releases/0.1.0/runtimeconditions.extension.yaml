@@ -1,0 +1,1373 @@
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsExtensionDefinition
+metadata:
+  id: https://runtimeconditions.io/extensions/rc/model/0.1.0/runtimeconditions.extension.yaml
+  version: 0.1.0
+  description: |-
+    Use this extension when your workload sends requests to an AI model, such as a large language model or an
+    embedding model.
+
+    Your code is written for one API shape: the way it sends a request and reads the answer. That shape is the
+    interface type. For example, code written with the OpenAI SDK for chat completions cannot talk to a model
+    that only accepts the Anthropic Messages API. Many providers and model servers offer the same shape, so the
+    interface type says how your code talks to the model, not who makes the model.
+
+    There is one interface type for each API shape:
+
+    - openai_chat_completions: the OpenAI Chat Completions API.
+    - openai_responses: the OpenAI Responses API.
+    - anthropic_messages: the Anthropic Messages API.
+    - gemini_generate_content: the Gemini API generateContent method.
+    - gemini_interactions: the Gemini Interactions API.
+    - bedrock_converse: the Amazon Bedrock Converse API.
+    - openai_embeddings: the OpenAI Embeddings API, which turns text into vectors.
+    - gemini_embed_content: the Gemini API embedContent method, which turns text into vectors.
+
+    For the types that write text, you can also list what the model must be able to do, such as vision or
+    tool_use, and the smallest context window that your workload needs. For embeddings, you can say how many
+    numbers each vector must have.
+
+    Your workload does not pick the model. The platform picks a model that has this API shape and meets your
+    needs, or tells you that it cannot. This extension does not name a model or a provider, and it does not
+    hold an address, keys, rate limits, prices or regions. The platform decides those.
+
+    The configuration field says which environment variables give the workload its settings for the model,
+    such as OPENAI_BASE_URL and OPENAI_API_KEY. It lists only the names of the variables, never their values.
+    The platform puts the values in them. It is optional.
+
+    If your workload uses more than one model, for example one to chat and one to make embeddings, add one
+    Condition for each, and give each one a name.
+spec:
+  kinds:
+    - name: rc.model
+      description: |-
+        Your workload sends requests to an AI model, using the API shape that the interface type names.
+
+        Example: a chat assistant written with the OpenAI SDK for chat completions. Its model must be able to
+        call tools.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: openai_chat_completions
+          capabilities: [tool_use]
+        ```
+  interfaceTypes:
+    - name: openai_chat_completions
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the OpenAI Chat Completions API. It sends a list of messages to
+        POST /v1/chat/completions and reads the answer from choices. Many other providers and model servers,
+        such as vLLM and Ollama, also offer this API shape, so the model does not have to come from OpenAI.
+
+        Example: a support bot that sends pictures from users to the model, asks it to call tools, and needs a
+        context window of at least 128,000 tokens.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: openai_chat_completions
+          capabilities: [vision, tool_use]
+          minContextTokens: 128000
+        ```
+
+        Example: the same support bot, written with the OpenAI SDK, which reads the address of the API from
+        OPENAI_BASE_URL and the key from OPENAI_API_KEY. The bot cannot start without the key, and the key is
+        secret.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: openai_chat_completions
+          capabilities: [vision, tool_use]
+        configuration:
+          env:
+            - property: baseUrl
+              name: OPENAI_BASE_URL
+            - property: apiKey
+              name: OPENAI_API_KEY
+              sensitive: true
+              required: true
+        ```
+    - name: openai_responses
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the OpenAI Responses API. It sends its input to POST /v1/responses
+        and reads the output items of the response.
+
+        Example: an agent that uses tools and asks the model to think before it answers.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: openai_responses
+          capabilities: [tool_use, reasoning]
+        ```
+    - name: anthropic_messages
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the Anthropic Messages API. It sends a list of messages to
+        POST /v1/messages and reads the content blocks of the answer.
+
+        Example: a contract reader that sends PDF files to the model, gets the answer back as JSON that
+        matches a schema, and needs a context window of at least 200,000 tokens.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: anthropic_messages
+          capabilities: [pdf_input, structured_output]
+          minContextTokens: 200000
+        ```
+    - name: gemini_generate_content
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the generateContent method of the Gemini API, or its streaming
+        form streamGenerateContent. It sends contents made of parts and reads the candidates of the answer.
+        Google Cloud Vertex AI accepts the same request shape.
+
+        Example: a meeting tool that sends audio recordings to the model and shows the summary while the model
+        writes it.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: gemini_generate_content
+          capabilities: [audio_input, streaming]
+        ```
+
+        Example: a workload written with the Google Gen AI SDK, which reads the API key from either
+        GEMINI_API_KEY or GOOGLE_API_KEY. Each list under alternatives works on its own.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: gemini_generate_content
+        configuration:
+          alternatives:
+            - env:
+                - property: apiKey
+                  name: GEMINI_API_KEY
+                  sensitive: true
+                  required: true
+            - env:
+                - property: apiKey
+                  name: GOOGLE_API_KEY
+                  sensitive: true
+                  required: true
+        ```
+    - name: gemini_interactions
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the Gemini Interactions API. It sends its input to
+        POST /v1beta/interactions and reads the steps of the interaction.
+
+        Example: a research agent that calls tools and needs a context window of at least one million tokens.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: gemini_interactions
+          capabilities: [tool_use]
+          minContextTokens: 1000000
+        ```
+    - name: bedrock_converse
+      targetKind: rc.model
+      description: |-
+        Your workload talks to the model with the Converse API of Amazon Bedrock, or its streaming form
+        ConverseStream. Converse has one request shape for many models on Bedrock.
+
+        Example: a workload that asks the model to call tools, and shows the answer while the model writes
+        it.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: bedrock_converse
+          capabilities: [tool_use, streaming]
+        ```
+
+        Example: a workload written with an AWS SDK. It reads the AWS Region from AWS_REGION, and an Amazon
+        Bedrock API key from AWS_BEARER_TOKEN_BEDROCK. It can also sign its requests with other AWS credentials,
+        so the key is not required.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: bedrock_converse
+        configuration:
+          env:
+            - property: region
+              name: AWS_REGION
+              required: true
+            - property: apiKey
+              name: AWS_BEARER_TOKEN_BEDROCK
+              sensitive: true
+        ```
+    - name: openai_embeddings
+      targetKind: rc.model
+      description: |-
+        Your workload turns text into embeddings with the OpenAI Embeddings API. It sends text to
+        POST /v1/embeddings and reads one vector of numbers for each input. Many other providers and model
+        servers also offer this API shape.
+
+        Example: a search service that keeps its vectors in a vector database with 1536 dimensions, so every
+        vector must have 1536 numbers.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: openai_embeddings
+          dimensions: 1536
+        ```
+    - name: gemini_embed_content
+      targetKind: rc.model
+      description: |-
+        Your workload turns text into embeddings with the embedContent method of the Gemini API, or its batch
+        form batchEmbedContents. It sends content to POST /v1beta/models/{model}:embedContent and reads one
+        vector of numbers from embedding.values.
+
+        Example: a search service that keeps its vectors in a vector database with 768 dimensions. It asks for
+        768 numbers in each vector, and reads the API key from GEMINI_API_KEY.
+
+        ```condition
+        kind: rc.model
+        interface:
+          type: gemini_embed_content
+          dimensions: 768
+        configuration:
+          env:
+            - property: apiKey
+              name: GEMINI_API_KEY
+              sensitive: true
+              required: true
+        ```
+  interfaceFields:
+    - name: capabilities
+      targetKind: rc.model
+      targetType: openai_chat_completions
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: openai_chat_completions
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: capabilities
+      targetKind: rc.model
+      targetType: openai_responses
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: openai_responses
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: capabilities
+      targetKind: rc.model
+      targetType: anthropic_messages
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: anthropic_messages
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: capabilities
+      targetKind: rc.model
+      targetType: gemini_generate_content
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: gemini_generate_content
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: capabilities
+      targetKind: rc.model
+      targetType: gemini_interactions
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: gemini_interactions
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: capabilities
+      targetKind: rc.model
+      targetType: bedrock_converse
+      description: What the model must be able to do, such as vision or tool_use. Leave it out if any model with
+        this API shape works.
+    - name: minContextTokens
+      targetKind: rc.model
+      targetType: bedrock_converse
+      description: The smallest context window that the model must have, in tokens. Leave it out if any size
+        works.
+    - name: dimensions
+      targetKind: rc.model
+      targetType: openai_embeddings
+      description: How many numbers each embedding vector must have, such as 1536. It must match the size of the
+        vector database where your workload keeps the vectors. Leave it out to use the model's own size.
+    - name: dimensions
+      targetKind: rc.model
+      targetType: gemini_embed_content
+      description: How many numbers each embedding vector must have, such as 768. It must match the size of the
+        vector database where your workload keeps the vectors. Leave it out to use the model's own size.
+  fieldValues:
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: openai_chat_completions
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input, audio_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+        audio_input: The model can take sound, such as speech, as input.
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: openai_responses
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: anthropic_messages
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: gemini_generate_content
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input, audio_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+        audio_input: The model can take sound, such as speech, as input.
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: gemini_interactions
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input, audio_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+        audio_input: The model can take sound, such as speech, as input.
+    - field: interface.capabilities[]
+      targetKind: rc.model
+      targetType: bedrock_converse
+      values: [vision, tool_use, structured_output, streaming, reasoning, pdf_input, audio_input]
+      valueDescriptions:
+        vision: The model can take pictures as input and understand them.
+        tool_use: The model can ask your workload to call tools (functions) that it defines, and use the results.
+        structured_output: The model can answer with JSON that matches a JSON Schema that your workload gives.
+        streaming: The model can send its answer in parts while it writes it.
+        reasoning: The model can think before it answers, and your workload can say how much it should think.
+        pdf_input: The model can take PDF files as input.
+        audio_input: The model can take sound, such as speech, as input.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: openai_chat_completions
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: openai_chat_completions
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: openai_responses
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: openai_responses
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: anthropic_messages
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.anthropic.com. The Anthropic SDKs read it from
+          ANTHROPIC_BASE_URL.
+        apiKey: The API key. The Anthropic SDKs read it from ANTHROPIC_API_KEY.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: anthropic_messages
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.anthropic.com. The Anthropic SDKs read it from
+          ANTHROPIC_BASE_URL.
+        apiKey: The API key. The Anthropic SDKs read it from ANTHROPIC_API_KEY.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: gemini_generate_content
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: gemini_generate_content
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: gemini_interactions
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: gemini_interactions
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: bedrock_converse
+      values: [region, apiKey, baseUrl]
+      valueDescriptions:
+        region: The AWS Region, such as us-east-1. Most AWS SDKs read it from AWS_REGION. The AWS SDK for Python
+          (Boto3) reads AWS_DEFAULT_REGION.
+        apiKey: An Amazon Bedrock API key. Amazon Bedrock reads it from AWS_BEARER_TOKEN_BEDROCK. Leave it out if the
+          workload signs its requests with other AWS credentials.
+        baseUrl: The address of the Bedrock Runtime API, such as a VPC endpoint. The AWS SDKs read it from
+          AWS_ENDPOINT_URL_BEDROCK_RUNTIME.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: bedrock_converse
+      values: [region, apiKey, baseUrl]
+      valueDescriptions:
+        region: The AWS Region, such as us-east-1. Most AWS SDKs read it from AWS_REGION. The AWS SDK for Python
+          (Boto3) reads AWS_DEFAULT_REGION.
+        apiKey: An Amazon Bedrock API key. Amazon Bedrock reads it from AWS_BEARER_TOKEN_BEDROCK. Leave it out if the
+          workload signs its requests with other AWS credentials.
+        baseUrl: The address of the Bedrock Runtime API, such as a VPC endpoint. The AWS SDKs read it from
+          AWS_ENDPOINT_URL_BEDROCK_RUNTIME.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: openai_embeddings
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: openai_embeddings
+      values: [baseUrl, apiKey, organization, project]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://api.openai.com/v1. The OpenAI SDKs read it from
+          OPENAI_BASE_URL.
+        apiKey: The API key. The OpenAI SDKs read it from OPENAI_API_KEY.
+        organization: The ID of the OpenAI organization that the workload uses. The OpenAI SDKs read it from
+          OPENAI_ORG_ID.
+        project: The ID of the OpenAI project that the workload uses. The OpenAI SDKs read it from OPENAI_PROJECT_ID.
+    - field: configuration.env[].property
+      targetKind: rc.model
+      targetType: gemini_embed_content
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+    - field: configuration.alternatives[].env[].property
+      targetKind: rc.model
+      targetType: gemini_embed_content
+      values: [baseUrl, apiKey]
+      valueDescriptions:
+        baseUrl: The address of the API, such as https://generativelanguage.googleapis.com. The Google Gen AI SDKs
+          read it from GOOGLE_GEMINI_BASE_URL.
+        apiKey: The API key. The Google Gen AI SDKs read it from GEMINI_API_KEY or GOOGLE_API_KEY.
+  schemas:
+    - id: rc-model-openai-chat-completions
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_chat_completions
+      description: Checks an openai_chat_completions Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: openai_chat_completions
+                description: Always openai_chat_completions, which means the OpenAI Chat Completions API.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-openai-responses
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_responses
+      description: Checks an openai_responses Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: openai_responses
+                description: Always openai_responses, which means the OpenAI Responses API.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-anthropic-messages
+      appliesToKind: rc.model
+      appliesToInterfaceType: anthropic_messages
+      description: Checks an anthropic_messages Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: anthropic_messages
+                description: Always anthropic_messages, which means the Anthropic Messages API.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-gemini-generate-content
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_generate_content
+      description: Checks a gemini_generate_content Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: gemini_generate_content
+                description: Always gemini_generate_content, which means the generateContent method of the Gemini
+                  API.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-gemini-interactions
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_interactions
+      description: Checks a gemini_interactions Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: gemini_interactions
+                description: Always gemini_interactions, which means the Gemini Interactions API.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-bedrock-converse
+      appliesToKind: rc.model
+      appliesToInterfaceType: bedrock_converse
+      description: Checks a bedrock_converse Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: bedrock_converse
+                description: Always bedrock_converse, which means the Converse API of Amazon Bedrock.
+              capabilities:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  type: string
+                  pattern: '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+                  description: One thing that the model must be able to do, in lower case words joined by _, such
+                    as tool_use.
+                description: What the model must be able to do, each one once. You can use values that are not in
+                  the list of known values.
+              minContextTokens:
+                type: integer
+                minimum: 1
+                description: The smallest context window that the model must have, in tokens. If you set it, it
+                  must be 1 or more.
+            additionalProperties: false
+            description: The API shape that your workload uses, and what the model must be able to do.
+        additionalProperties: true
+    - id: rc-model-openai-embeddings
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_embeddings
+      description: Checks an openai_embeddings Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: openai_embeddings
+                description: Always openai_embeddings, which means the OpenAI Embeddings API.
+              dimensions:
+                type: integer
+                minimum: 1
+                description: How many numbers each embedding vector must have. If you set it, it must be 1 or
+                  more, and it must match the size of your vector database.
+            additionalProperties: false
+            description: The API shape that your workload uses, and the size of the vectors that it needs.
+        additionalProperties: true
+    - id: rc-model-gemini-embed-content
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_embed_content
+      description: Checks a gemini_embed_content Condition. Fields from other extensions are allowed.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            const: rc.model
+            description: Always rc.model.
+          interface:
+            type: object
+            required: [type]
+            properties:
+              type:
+                const: gemini_embed_content
+                description: Always gemini_embed_content, which means the embedContent method of the Gemini API.
+              dimensions:
+                type: integer
+                minimum: 1
+                description: How many numbers each embedding vector must have. If you set it, it must be 1 or
+                  more, and it must match the size of your vector database. The Gemini API calls this
+                  outputDimensionality.
+            additionalProperties: false
+            description: The API shape that your workload uses, and the size of the vectors that it needs.
+        additionalProperties: true
+    - id: rc-model-openai-chat-completions-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_chat_completions
+      description: Checks the configuration field of an openai_chat_completions Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as OPENAI_BASE_URL and OPENAI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either OPENAI_API_KEY alone, or OPENAI_BASE_URL and OPENAI_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey, organization, project]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as OPENAI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-openai-responses-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_responses
+      description: Checks the configuration field of an openai_responses Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as OPENAI_BASE_URL and OPENAI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either OPENAI_API_KEY alone, or OPENAI_BASE_URL and OPENAI_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey, organization, project]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as OPENAI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-anthropic-messages-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: anthropic_messages
+      description: Checks the configuration field of an anthropic_messages Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either ANTHROPIC_API_KEY alone, or ANTHROPIC_BASE_URL and ANTHROPIC_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as ANTHROPIC_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-gemini-generate-content-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_generate_content
+      description: Checks the configuration field of a gemini_generate_content Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as GOOGLE_GEMINI_BASE_URL and GEMINI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either GEMINI_API_KEY or GOOGLE_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as GEMINI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-gemini-interactions-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_interactions
+      description: Checks the configuration field of a gemini_interactions Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as GOOGLE_GEMINI_BASE_URL and GEMINI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either GEMINI_API_KEY or GOOGLE_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as GEMINI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-bedrock-converse-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: bedrock_converse
+      description: Checks the configuration field of a bedrock_converse Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as AWS_REGION and AWS_BEARER_TOKEN_BEDROCK.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either AWS_REGION or AWS_DEFAULT_REGION.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [region, apiKey, baseUrl]
+                description: Which setting the variable holds, such as region or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as AWS_REGION.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-openai-embeddings-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: openai_embeddings
+      description: Checks the configuration field of an openai_embeddings Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as OPENAI_BASE_URL and OPENAI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either OPENAI_API_KEY alone, or OPENAI_BASE_URL and OPENAI_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey, organization, project]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as OPENAI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+    - id: rc-model-gemini-embed-content-configuration
+      appliesToKind: rc.model
+      appliesToInterfaceType: gemini_embed_content
+      description: Checks the configuration field of a gemini_embed_content Condition.
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        type: object
+        properties:
+          configuration:
+            $ref: '#/$defs/configuration'
+            description: Optional. The environment variables that give the workload its settings for the model, such
+              as GOOGLE_GEMINI_BASE_URL and GEMINI_API_KEY.
+        $defs:
+          configuration:
+            type: object
+            oneOf:
+              - required: [env]
+                properties:
+                  env:
+                    $ref: '#/$defs/envList'
+                    description: The environment variables that the workload reads.
+                additionalProperties: false
+              - required: [alternatives]
+                properties:
+                  alternatives:
+                    type: array
+                    minItems: 2
+                    items:
+                      type: object
+                      required: [env]
+                      properties:
+                        env:
+                          $ref: '#/$defs/envList'
+                          description: One list of environment variables that works on its own.
+                      additionalProperties: false
+                    description: Two or more lists of environment variables. The workload works with any one of them,
+                      for example either GEMINI_API_KEY or GOOGLE_API_KEY.
+                additionalProperties: false
+            description: Either one list of environment variables (env), or two or more lists that the workload
+              accepts instead of each other (alternatives).
+          envList:
+            type: array
+            minItems: 1
+            uniqueItems: true
+            items:
+              $ref: '#/$defs/envInput'
+            description: A list of environment variables, each named once.
+          envInput:
+            type: object
+            required: [property, name]
+            properties:
+              property:
+                enum: [baseUrl, apiKey]
+                description: Which setting the variable holds, such as baseUrl or apiKey.
+              name:
+                type: string
+                pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+                description: The name of the environment variable, such as GEMINI_API_KEY.
+              sensitive:
+                type: boolean
+                description: true if the value is secret, such as an API key.
+              required:
+                type: boolean
+                description: true if the workload cannot start without this variable.
+            additionalProperties: false
+            description: One environment variable and the setting it holds.
+        description: The settings for the model that a workload reads from environment variables.
+  conditionFields:
+    - name: configuration
+      appliesToKinds: [rc.model]
+      appliesToInterfaceTypes:
+        - openai_chat_completions
+        - openai_responses
+        - anthropic_messages
+        - gemini_generate_content
+        - gemini_interactions
+        - bedrock_converse
+        - openai_embeddings
+        - gemini_embed_content
+      description: Optional. The environment variables that give your workload its settings for the model, such as the
+        address of the API and the API key. List the names of the variables only, never their values.
