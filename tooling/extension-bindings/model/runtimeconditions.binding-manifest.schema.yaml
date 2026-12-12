@@ -61,13 +61,15 @@ properties:
       installed distribution version. For TypeScript, coordinate and name are
       the npm package name and version is the installed package version. For
       Java, coordinate is the Maven groupId:artifactId, name is the Java
-      package, and version is the installed artifact version. Consumers must
-      compare all applicable fields to native package-manager metadata.
+      package, and version is the installed artifact version. For Rust,
+      coordinate is the crate name, name is the library name, and version is
+      the crate version. Consumers must compare all applicable fields to native
+      package-manager metadata.
     type: object
     additionalProperties: false
     required: [language, coordinate, name, version]
     properties:
-      language: {enum: [go, python, typescript, java]}
+      language: {enum: [go, python, typescript, java, rust]}
       coordinate: {type: string, minLength: 1}
       name: {type: string, minLength: 1}
       version: {type: string, minLength: 1}
@@ -75,6 +77,7 @@ properties:
       minimumPythonVersion: {type: string, pattern: '^[0-9]+\.[0-9]+$'}
       minimumNodeVersion: {type: string, pattern: '^[0-9]+\.[0-9]+$'}
       minimumJavaVersion: {type: string, pattern: '^[0-9]+$'}
+      minimumRustVersion: {type: string, pattern: '^[0-9]+\.[0-9]+$'}
     allOf:
       - if:
           properties:
@@ -88,6 +91,7 @@ properties:
               - required: [minimumPythonVersion]
               - required: [minimumNodeVersion]
               - required: [minimumJavaVersion]
+              - required: [minimumRustVersion]
       - if:
           properties:
             language: {const: python}
@@ -100,6 +104,7 @@ properties:
               - required: [minimumGoVersion]
               - required: [minimumNodeVersion]
               - required: [minimumJavaVersion]
+              - required: [minimumRustVersion]
       - if:
           properties:
             language: {const: typescript}
@@ -112,6 +117,7 @@ properties:
               - required: [minimumGoVersion]
               - required: [minimumPythonVersion]
               - required: [minimumJavaVersion]
+              - required: [minimumRustVersion]
       - if:
           properties:
             language: {const: java}
@@ -124,6 +130,20 @@ properties:
               - required: [minimumGoVersion]
               - required: [minimumPythonVersion]
               - required: [minimumNodeVersion]
+              - required: [minimumRustVersion]
+      - if:
+          properties:
+            language: {const: rust}
+        then:
+          required: [minimumRustVersion]
+          properties:
+            name: {pattern: '^[a-z][a-z0-9_]*$'}
+          not:
+            anyOf:
+              - required: [minimumGoVersion]
+              - required: [minimumPythonVersion]
+              - required: [minimumNodeVersion]
+              - required: [minimumJavaVersion]
   declarations:
     type: array
     items: {$ref: '#/$defs/declaration'}
@@ -207,6 +227,24 @@ allOf:
           items:
             properties:
               file: {pattern: '^[^./\\\s]+\.java$'}
+  - if:
+      properties:
+        package:
+          properties:
+            language: {const: rust}
+    then:
+      properties:
+        declarations:
+          items:
+            properties:
+              file: {const: bindings.rs}
+        importedMarkerContracts:
+          items:
+            required: [providerPackage]
+        types:
+          items:
+            properties:
+              file: {const: bindings.rs}
 $defs:
   extensionIdentifier:
     type: string
@@ -250,13 +288,14 @@ $defs:
       pointer syntax; nullable records a Python annotation accepting None.
       TypeScript records optional properties through the field's required flag.
       Java builtins are the boxed java.lang names; a nullable value is Void or
-      Object.
+      Object. Rust records optional fields through the field's required flag;
+      Box is not recorded.
       A consumer must resolve every type to exactly one entry in types.
     type: object
     additionalProperties: false
     properties:
       type: {$ref: '#/$defs/nativeIdentifier'}
-      builtin: {enum: [string, bool, int64, float64, 'struct{}', any, str, int, float, 'None', JSONValue, boolean, number, 'null', String, Boolean, Long, Double, Void, Object]}
+      builtin: {enum: [string, bool, int64, float64, 'struct{}', any, str, int, float, 'None', JSONValue, boolean, number, 'null', String, Boolean, Long, Double, Void, Object, i64, f64, '()', JsonValue]}
       pointer: {const: true}
       nullable: {const: true}
     not:

@@ -23,6 +23,7 @@ on:
       - 'bindings/**/python/**'
       - 'bindings/**/typescript/**'
       - 'bindings/**/java/**'
+      - 'bindings/**/rust/**'
       - 'tooling/extension-bindings/packages.yaml'
       - 'tooling/extension-bindings/toolchain.lock.yaml'
       - 'tooling/extension-bindings/model/**'
@@ -31,6 +32,7 @@ on:
       - 'tooling/extension-bindings/emitters/python/**'
       - 'tooling/extension-bindings/emitters/typescript/**'
       - 'tooling/extension-bindings/emitters/java/**'
+      - 'tooling/extension-bindings/emitters/rust/**'
       - 'tooling/extension-bindings/orchestrator/**'
       - 'tooling/extension-bindings/ci/**'
       - '.github/workflows/binding-generate-check.yml'
@@ -93,6 +95,7 @@ jobs:
           HAS_PYTHON: ${{ steps.tools.outputs.has-python }}
           HAS_TYPESCRIPT: ${{ steps.tools.outputs.has-typescript }}
           HAS_JAVA: ${{ steps.tools.outputs.has-java }}
+          HAS_RUST: ${{ steps.tools.outputs.has-rust }}
         run: |
           set -euo pipefail
           python -m unittest discover -s tooling/extension-bindings/ci -p 'test_*.py'
@@ -111,6 +114,10 @@ jobs:
           if [[ "$HAS_JAVA" == true ]]; then
             gradle --project-dir tooling/extension-bindings/emitters/java test --console=plain
           fi
+          if [[ "$HAS_RUST" == true ]]; then
+            # In the emitter directory, so rustup uses the toolchain its rust-toolchain.toml pins.
+            (cd tooling/extension-bindings/emitters/rust && cargo test --locked)
+          fi
 
       - name: Generate and verify bindings
         if: steps.targets.outputs.targets != ''
@@ -125,4 +132,6 @@ jobs:
           python tooling/extension-bindings/ci/generate-typescript.py update --targets "$INPUT_TARGETS" \
             --rc "$RC" --core-schema "$CORE_SCHEMA"
           python tooling/extension-bindings/ci/generate-java.py update --targets "$INPUT_TARGETS" \
+            --rc "$RC" --core-schema "$CORE_SCHEMA"
+          python tooling/extension-bindings/ci/generate-rust.py update --targets "$INPUT_TARGETS" \
             --rc "$RC" --core-schema "$CORE_SCHEMA"

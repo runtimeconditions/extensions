@@ -101,6 +101,24 @@ class AutomaticTargetTests(RepoTestCase):
         targets = self.after({"bindings/owner/go/stale.go": "edited by hand\n"})
         self.assertEqual(targets, ["owner:go"])
 
+    def test_a_rust_emitter_change_or_hand_edit_selects_only_rust_targets(self) -> None:
+        self.packages["owner"]["languages"]["rust"] = {
+            "sourceDirectory": "bindings/owner/rust",
+            "languageVersion": "1.100.1",
+        }
+        self.write_catalog()
+        self.write("bindings/owner/rust/src/bindings.rs", "// generated\n")
+        git(self.root, "add", "-A")
+        git(self.root, "-c", "user.name=github-actions[bot]", "commit", "-m", "Add a Rust target")
+        for name, data in [
+            ("tooling/extension-bindings/emitters/rust/src/main.rs", "fn main() {}\n"),
+            ("tooling/extension-bindings/ci/generate-rust.py", "# changed\n"),
+            ("bindings/owner/rust/src/bindings.rs", "// edited by hand\n"),
+        ]:
+            with self.subTest(name=name):
+                self.base = git(self.root, "rev-parse", "HEAD").strip()
+                self.assertEqual(self.after({name: data}), ["owner:rust"])
+
     def test_without_an_earlier_commit_every_target_is_selected(self) -> None:
         for base in ("", "0" * 40, "f" * 40):
             with self.subTest(base=base):

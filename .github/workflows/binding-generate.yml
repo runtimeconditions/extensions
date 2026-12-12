@@ -1,4 +1,4 @@
-name: Generate and commit Go, Python, TypeScript and Java bindings
+name: Generate and commit Go, Python, TypeScript, Java and Rust bindings
 
 on:
   push:
@@ -12,6 +12,7 @@ on:
       - 'bindings/**/python/**'
       - 'bindings/**/typescript/**'
       - 'bindings/**/java/**'
+      - 'bindings/**/rust/**'
       - 'tooling/extension-bindings/packages.yaml'
       - 'tooling/extension-bindings/toolchain.lock.yaml'
       - 'tooling/extension-bindings/model/**'
@@ -20,6 +21,7 @@ on:
       - 'tooling/extension-bindings/emitters/python/**'
       - 'tooling/extension-bindings/emitters/typescript/**'
       - 'tooling/extension-bindings/emitters/java/**'
+      - 'tooling/extension-bindings/emitters/rust/**'
       - 'tooling/extension-bindings/orchestrator/**'
       - 'tooling/extension-bindings/ci/**'
   # A daily safety net. When a run failed for a reason outside the catalog (a
@@ -32,7 +34,7 @@ on:
   workflow_dispatch:
     inputs:
       targets:
-        description: 'Comma-separated package-key:go, package-key:python, package-key:typescript, or package-key:java targets, or all; empty regenerates every target'
+        description: 'Comma-separated package-key:go, package-key:python, package-key:typescript, package-key:java, or package-key:rust targets, or all; empty regenerates every target'
         type: string
         default: ''
 
@@ -120,6 +122,7 @@ jobs:
           HAS_PYTHON: ${{ steps.tools.outputs.has-python }}
           HAS_TYPESCRIPT: ${{ steps.tools.outputs.has-typescript }}
           HAS_JAVA: ${{ steps.tools.outputs.has-java }}
+          HAS_RUST: ${{ steps.tools.outputs.has-rust }}
         run: |
           set -euo pipefail
           python -m unittest discover -s tooling/extension-bindings/ci -p 'test_*.py'
@@ -138,6 +141,10 @@ jobs:
           if [[ "$HAS_JAVA" == true ]]; then
             gradle --project-dir tooling/extension-bindings/emitters/java test --console=plain
           fi
+          if [[ "$HAS_RUST" == true ]]; then
+            # In the emitter directory, so rustup uses the toolchain its rust-toolchain.toml pins.
+            (cd tooling/extension-bindings/emitters/rust && cargo test --locked)
+          fi
 
       - name: Generate and verify bindings
         if: steps.targets.outputs.targets != ''
@@ -152,6 +159,8 @@ jobs:
           python tooling/extension-bindings/ci/generate-typescript.py update --targets "$INPUT_TARGETS" \
             --rc "$RC" --core-schema "$CORE_SCHEMA"
           python tooling/extension-bindings/ci/generate-java.py update --targets "$INPUT_TARGETS" \
+            --rc "$RC" --core-schema "$CORE_SCHEMA"
+          python tooling/extension-bindings/ci/generate-rust.py update --targets "$INPUT_TARGETS" \
             --rc "$RC" --core-schema "$CORE_SCHEMA"
 
       - name: Commit verified generated source to main

@@ -31,6 +31,23 @@ go -C tooling/extension-bindings/emitters/go test ./...
 npm --prefix tooling/extension-bindings/emitters/typescript test
 ```
 
+The Rust emitter needs [rustup](https://rustup.rs). Run its checks from its own
+directory, so rustup reads `rust-toolchain.toml` there and uses Rust 1.100.1.
+The tests also build the generated crates with Rust 1.85.0, the oldest release
+they support:
+
+```sh
+cd tooling/extension-bindings/emitters/rust
+rustup toolchain install 1.85.0 --profile minimal
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+RC_RUST_MSRV_TOOLCHAIN=1.85.0 cargo test --locked
+```
+
+`binding-generate.yml` generates and commits Rust bindings like the other
+languages for every package with a `rust` entry in `packages.yaml`. No package
+has one yet, and Rust crates are not published.
+
 ## Pull requests
 
 - Keep one change per pull request, with a short title written as an imperative

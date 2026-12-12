@@ -1,0 +1,18 @@
+/// A JSON value, for a field whose schema allows any value.
+#[derive(Clone, Debug, PartialEq)]
+pub enum JsonValue {
+    /// JSON `null`.
+    Null,
+    /// A JSON boolean.
+    Bool(bool),
+    /// A JSON number without a fraction.
+    Integer(i64),
+    /// A JSON number with a fraction or an exponent.
+    Number(f64),
+    /// A JSON string.
+    String(String),
+    /// A JSON array.
+    Array(Vec<JsonValue>),
+    /// A JSON object, with its keys in sorted order.
+    Object(BTreeMap<String, JsonValue>),
+}

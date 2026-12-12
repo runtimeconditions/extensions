@@ -1,0 +1,32 @@
+- case: reserved-global
+  positiveCase: 01-owned-kind-interface
+  expected:
+    category: rust-naming
+    code: RCR2001
+    coordinate: conformance-owned-kind-interface
+    jsonPointer: ''
+    message: "symbol 'drop' conflicts: kind:drop and rust-global:drop"
+- case: fixed-function-collision
+  positiveCase: 01-owned-kind-interface
+  expected:
+    category: rust-naming
+    code: RCR2001
+    coordinate: conformance-owned-kind-interface
+    jsonPointer: ''
+    message: "fixed symbol 'ServiceField' conflicts: kind:Service and kind:service"
+- case: enum-member-collision
+  positiveCase: 10-scoped-domains-collisions
+  expected:
+    category: rust-naming
+    code: RCR2001
+    coordinate: conformance-owned-kind-interface
+    jsonPointer: ''
+    message: "symbol 'Streaming' conflicts after full path: https://runtimeconditions.io/conformance/scoped-domains-collisions:1.0.0#schema:service-grpc/properties/mode#value:STREAMING and https://runtimeconditions.io/conformance/scoped-domains-collisions:1.0.0#schema:service-grpc/properties/mode#value:streaming"
+- case: unnameable-field
+  positiveCase: 01-owned-kind-interface
+  expected:
+    category: rust-naming
+    code: RCR2000
+    coordinate: https://runtimeconditions.io/conformance/owned-kind-interface:1.0.0#schema:service-http/properties/region
+    jsonPointer: ''
+    message: "cannot derive Rust identifier from '💥'"

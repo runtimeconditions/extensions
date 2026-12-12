@@ -1,0 +1,22 @@
+# {{header}}
+[package]
+name = "{{crateName}}"
+version = "{{version}}"
+edition = "2024"
+rust-version = "{{minimumRustVersion}}"
+description = "{{description}}"
+license = "Apache-2.0"
+repository = "{{repositoryUrl}}"
+{{readme}}
+publish = {{publish}}
+include = [
+    "/src/**/*.rs",
+    "/runtimeconditions/**",
+    "/runtimeconditions.file-manifest.yaml",
+    "/README.md",
+]
+
+[lib]
+name = "{{libName}}"
+path = "src/lib.rs"
+{{dependencies}}

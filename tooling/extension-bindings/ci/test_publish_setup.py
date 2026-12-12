@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 import unittest.mock
+from pathlib import Path
 
 import publish_setup as script
 from publish_setup import Package
@@ -148,6 +150,24 @@ class ChangesTests(unittest.TestCase):
                          {"0.1.0"})
         self.assertEqual(script.registry_versions(self.package("java", "io.example:queue", "0.2.0"), get), {"0.1.0"})
         self.assertEqual(script.registry_versions(self.package("python", "example-missing", "0.1.0"), get), set())
+
+    def test_a_language_without_a_registry_is_left_out(self) -> None:
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            catalog = root / script.CATALOG_FILE
+            catalog.parent.mkdir(parents=True)
+            catalog.write_text(
+                "packages:\n"
+                "  queue:\n"
+                "    languages:\n"
+                "      go: {coordinate: example.com/x/queue, version: 0.2.0}\n"
+                "      rust: {coordinate: runtimeconditions-queue, version: 0.1.0}\n",
+                encoding="utf-8",
+            )
+            chosen = (["queue:go", "queue:rust"], [])
+            with unittest.mock.patch.object(script, "automatic_targets", return_value=chosen):
+                found = script.changes(root, "base", "head")
+        self.assertEqual(found, [Package("queue:go", "go", "example.com/x/queue", "0.2.0")])
 
     def test_the_newest_version_is_compared_by_number(self) -> None:
         self.assertEqual(script.newest({"0.9.0", "0.10.0", "0.2.1"}), "0.10.0")

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-LANGUAGES = {"go": "Go", "python": "Python", "typescript": "TypeScript", "java": "Java"}
+LANGUAGES = {"go": "Go", "python": "Python", "typescript": "TypeScript", "java": "Java", "rust": "Rust"}
 
 Target = tuple[str, str, str]
 
@@ -35,6 +35,7 @@ GENERATION_INPUTS = (
     "bindings/**/python/**",
     "bindings/**/typescript/**",
     "bindings/**/java/**",
+    "bindings/**/rust/**",
     "tooling/extension-bindings/packages.yaml",
     "tooling/extension-bindings/toolchain.lock.yaml",
     "tooling/extension-bindings/model/**",
@@ -43,6 +44,7 @@ GENERATION_INPUTS = (
     "tooling/extension-bindings/emitters/python/**",
     "tooling/extension-bindings/emitters/typescript/**",
     "tooling/extension-bindings/emitters/java/**",
+    "tooling/extension-bindings/emitters/rust/**",
     "tooling/extension-bindings/orchestrator/**",
     "tooling/extension-bindings/ci/**",
 )
@@ -307,7 +309,7 @@ def automatic_targets(root: Path, base: str, head: str = "HEAD") -> tuple[list[s
         for language, prefixes in LANGUAGE_INPUTS.items():
             if path.startswith(prefixes):
                 add({key for key in targets if key.endswith(":" + language)}, f"{path} changes {LANGUAGES[language]}")
-        match = re.fullmatch(r"bindings/([a-z0-9-]+)/(go|python|typescript|java)/.+", path)
+        match = re.fullmatch(r"bindings/([a-z0-9-]+)/(go|python|typescript|java|rust)/.+", path)
         if match and path in hand_edited:
             add({f"{match.group(1)}:{match.group(2)}"}, f"{path} is generated source")
 

@@ -175,6 +175,8 @@ def changes(root: Path, base: str, head: str) -> list[Package]:
     found = []
     for target in chosen:
         key, language = target.split(":")
+        if language not in REGISTRIES:
+            continue  # Rust bindings are generated but not published yet, so there is no registry to look at.
         config = catalog[key]["languages"][language]
         found.append(Package(target, language, str(config["coordinate"]), str(config["version"])))
     return sorted(found, key=lambda item: (item.target.split(":")[0], LANGUAGE_ORDER.index(item.language)))

@@ -44,7 +44,7 @@ from typing import Callable
 
 import yaml
 
-from generation import LANGUAGES, summarize, write_outputs
+from generation import LANGUAGES as GENERATED_LANGUAGES, summarize, write_outputs
 import publish_setup
 
 TOOLING = Path("tooling/extension-bindings")
@@ -55,6 +55,8 @@ WORKFLOWS = {
     "java": "binding-publish-maven.yml",
 }
 REGISTRIES = {"go": "GitHub tags", "python": "PyPI", "typescript": "npm", "java": "Maven Central"}
+# Only the generated languages that have a publish workflow. Rust bindings are generated but not published yet.
+LANGUAGES = {language: label for language, label in GENERATED_LANGUAGES.items() if language in WORKFLOWS}
 PUBLISHED, NEW_VERSION, FIRST_RELEASE = "published", "new version", "first release"
 
 

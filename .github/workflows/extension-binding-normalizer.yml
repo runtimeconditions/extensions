@@ -8,9 +8,11 @@ on:
       - "tooling/extension-bindings/README.md"
       - "tooling/extension-bindings/emitters/go/**"
       - "tooling/extension-bindings/emitters/java/**"
+      - "tooling/extension-bindings/emitters/rust/**"
       - "tooling/extension-bindings/emitters/typescript/**"
       - "tooling/extension-bindings/model/**"
       - "tooling/extension-bindings/normalizer/**"
+      - "tooling/extension-bindings/toolchain.lock.yaml"
   push:
     branches: [main]
     paths:
@@ -19,9 +21,11 @@ on:
       - "tooling/extension-bindings/README.md"
       - "tooling/extension-bindings/emitters/go/**"
       - "tooling/extension-bindings/emitters/java/**"
+      - "tooling/extension-bindings/emitters/rust/**"
       - "tooling/extension-bindings/emitters/typescript/**"
       - "tooling/extension-bindings/model/**"
       - "tooling/extension-bindings/normalizer/**"
+      - "tooling/extension-bindings/toolchain.lock.yaml"
   workflow_dispatch:
 
 permissions:
@@ -140,3 +144,39 @@ jobs:
 
       - name: Test the Java emitter and generated conformance packages
         run: gradle test --console=plain
+
+  verify-rust-emitter:
+    name: Verify Rust emitter
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: tooling/extension-bindings/emitters/rust
+
+    env:
+      # The oldest Rust release the generated crates support. The tests build them with it too.
+      RC_RUST_MSRV_TOOLCHAIN: 1.85.0
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rustup comes with the runner. rust-toolchain.toml in this directory selects 1.100.1.
+      - name: Set up Rust
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          rustup toolchain install "$RC_RUST_MSRV_TOOLCHAIN" --profile minimal
+          rustc --version
+          cargo --version
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Lint the Rust emitter
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test the Rust emitter and generated conformance crates
+        run: cargo test --locked

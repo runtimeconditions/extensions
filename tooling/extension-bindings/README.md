@@ -1,7 +1,7 @@
 # Extension binding tooling
 
-The shared Go resolver and normalizer feed native Go and Python emitters. Native TypeScript
-and Java emitters live under `emitters/typescript/` and `emitters/java/`.
+The shared Go resolver and normalizer feed native Go and Python emitters. Native TypeScript,
+Java, and Rust emitters live under `emitters/typescript/`, `emitters/java/`, and `emitters/rust/`.
 The Go orchestrator exposes eight commands through Go's standard `flag` package.
 GitHub Actions generates and commits Go and Python bindings to `main`, then a
 separate manual workflow publishes verified Go module tags and release assets.
@@ -286,6 +286,86 @@ var declaration = Bindings.service(new Http("https://api.example.com"), new Regi
 checkout and the live discovery pages. It takes `GH_TOKEN` or `GITHUB_TOKEN` for
 GitHub API access. The Git remote supplies the tag-push credentials; the Actions
 job uses its checkout credential with `contents: write`.
+
+## Rust emitter quickstart
+
+The Rust emitter is a standalone program under `emitters/rust/`, written in Rust. Its
+rules (package target, crate layout, naming, and diagnostic codes) are in
+[`emitters/rust/CONTRACT.md`](emitters/rust/CONTRACT.md). It needs
+[rustup](https://rustup.rs): `rust-toolchain.toml` in that directory selects Rust 1.100.1,
+the version pinned under `languages.rust` in `toolchain.lock.yaml`. The generated crates
+support Rust 1.85 and later.
+
+Rust bindings are generated and committed by CI like the other languages, once a package
+has a `rust` entry in `packages.yaml`. No package has one yet, and publishing Rust crates
+is not set up: no workflow publishes or tags them. `ci/generate-rust.py` normalizes the model with `rc bindings normalize`, runs and
+verifies the emitter, adds the model and the root extension definition beside the binding
+manifest in `runtimeconditions/`, and writes two file manifests: one in
+`runtimeconditions/` for the resources, which a consumer can check inside a packaged
+`.crate`, and one at the crate root for the whole tree. The `Generate and commit` workflow
+runs it, and `ci/generate-rust.py check` compares a clean generation with the committed
+tree. `RC_RUST_EMITTER` points it at an emitter binary; by default it uses
+`emitters/rust/target/release/runtimeconditions-binding-emitter-rust`. Build the emitter
+from its own directory, so rustup picks Rust 1.100.1 from `rust-toolchain.toml`. For a
+package with a `rust` entry:
+
+```sh
+(cd tooling/extension-bindings/emitters/rust && cargo build --release --locked)
+python tooling/extension-bindings/ci/generate-rust.py update --targets common-integrations:rust \
+  --rc /tmp/rc --core-schema /tmp/core-schema.yaml
+```
+
+A `rust` entry in `packages.yaml` looks like this (see `emitters/rust/CONTRACT.md`).
+`publicationMode: github-tag` only writes `publish = false` into `Cargo.toml`; no
+workflow tags or publishes Rust crates:
+
+```yaml
+rust:
+  coordinate: runtimeconditions-common-integrations
+  name: runtimeconditions_common_integrations
+  version: 0.1.0
+  sourceDirectory: bindings/common-integrations/rust
+  languageVersion: 1.100.1
+  publicationMode: github-tag
+```
+
+To run the emitter by hand, supply the normalized binding model, a package target, and
+`emitterSha256`. The target names the crate (`crateName`, the
+catalog `coordinate`) and the library (`libName`, the catalog `name`). Start from
+`emitters/rust/testdata/package-target.yaml`:
+
+```sh
+cd tooling/extension-bindings/emitters/rust
+cargo build --release --locked
+EMITTER=target/release/runtimeconditions-binding-emitter-rust
+SHA=$(sha256sum $EMITTER | cut -d' ' -f1)
+MODEL=../../model/conformance/expected/01-owned-kind-interface/runtimeconditions.binding-model.yaml
+{ cat testdata/package-target.yaml; echo "emitterSha256: $SHA"; } > /tmp/target.yaml
+
+$EMITTER emit   --model $MODEL --package-config /tmp/target.yaml --output /tmp/rust-crate
+$EMITTER verify --model $MODEL --package-config /tmp/target.yaml --input  /tmp/rust-crate
+$EMITTER api    --input /tmp/rust-crate
+```
+
+`emit` writes a crate (`Cargo.toml`, `src/lib.rs`, `src/bindings.rs`, the binding
+manifest under `runtimeconditions/`, and a `README.md` when the extension has a
+description) into a new empty directory. `verify` checks its files, `Cargo.toml`,
+manifest, and API against the same model and target, and prints the API surface as
+JSON. `api --input DIR` prints just that surface. As with the other emitters, every
+direct dependency that provides another extension's declarations must be listed in
+the target's `dependencies`.
+
+A consuming crate adds the generated crate as a dependency and passes the generated
+field types to the generated function:
+
+```rust
+use runtimeconditions_conformance_owned_kind_interface::{Http, Region, service};
+
+let declaration = service(&[
+    &Http { endpoint: "https://api.example.com".to_owned() },
+    &Region { value: "eu-west-1".to_owned() },
+]);
+```
 
 ## `rc bindings`
 
