@@ -53,6 +53,7 @@ extension; all older releases remain in the tree, immutable:
 | Google Analytics | `https://runtimeconditions.io/extensions/google/analytics/0.2.0/runtimeconditions.extension.yaml` | [`catalog/google/analytics/`](catalog/google/analytics/) |
 | GPU Requirement | `https://runtimeconditions.io/extensions/rc/gpu/0.2.0/runtimeconditions.extension.yaml` | [`catalog/rc/gpu/`](catalog/rc/gpu/) |
 | Observability | `https://runtimeconditions.io/extensions/rc/observability/0.2.0/runtimeconditions.extension.yaml` | [`catalog/rc/observability/`](catalog/rc/observability/) |
+| MCP Tool Server | `https://runtimeconditions.io/extensions/rc/mcp/0.1.0/runtimeconditions.extension.yaml` | [`catalog/rc/mcp/`](catalog/rc/mcp/) |
 
 ## Documentation
 
