@@ -1,0 +1,436 @@
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsExtensionDefinition
+
+metadata:
+  id: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+  version: "0.1.0"
+  description: |-
+    Use this extension when your workload uses Amazon DynamoDB, the managed NoSQL database service
+    from AWS.
+
+    A DynamoDB table holds items. Each item is identified by a primary key. Your workload can read,
+    write, update and delete items, query or scan a table, use PartiQL and transactions, or consume
+    change records from a table's stream.
+
+    There are three interface types:
+
+    - table: your workload uses one table that already exists. It reads and writes items, queries or
+      scans the table, or changes the table's settings.
+    - stream: your workload reads change records from the stream of one table that already exists.
+    - service: your workload creates tables, or works with account-level backups, exports, imports,
+      global tables and bulk operations. It does not need a table to exist first.
+
+    List the operations that your workload calls, by their DynamoDB API names, such as GetItem or
+    Query. The platform turns them into the right AWS permissions, and finds or creates the table.
+
+    This extension does not ask for an AWS account, a Region, credentials or environment variables.
+    The platform decides those. If your workload needs one fixed table, you can give its name in
+    tableName.
+spec:
+  kinds:
+    - name: aws.dynamodb
+      description: |-
+        Your workload needs Amazon DynamoDB, and calls the DynamoDB or DynamoDB Streams operations
+        listed in the Condition.
+
+        Example: an orders service that reads and writes items in one table.
+
+        ```condition
+        kind: aws.dynamodb
+        interface:
+          type: table
+          operations:
+            - name: GetItem
+            - name: PutItem
+        ```
+
+  interfaceTypes:
+    - name: table
+      targetKind: aws.dynamodb
+      description: |-
+        Your workload uses one DynamoDB table that already exists. It reads and writes items, queries
+        or scans the table, uses PartiQL and transactions, or changes the table's settings.
+
+        Example: a service that reads one item to serve a product page and updates it when stock
+        changes.
+
+        ```condition
+        kind: aws.dynamodb
+        interface:
+          type: table
+          operations:
+            - name: GetItem
+            - name: UpdateItem
+        ```
+    - name: stream
+      targetKind: aws.dynamodb
+      description: |-
+        Your workload reads change records from the stream of one DynamoDB table that already
+        exists.
+
+        Example: a worker that reads new and changed orders from a table stream.
+
+        ```condition
+        kind: aws.dynamodb
+        interface:
+          type: stream
+          viewType: new_and_old_images
+          operations:
+            - name: DescribeStream
+            - name: GetShardIterator
+            - name: GetRecords
+        ```
+    - name: service
+      targetKind: aws.dynamodb
+      description: |-
+        Your workload creates tables, or works with account-level backups, exports, imports, global
+        tables and bulk operations. It does not need a table to exist first.
+
+        Example: a provisioning tool that creates a table.
+
+        ```condition
+        kind: aws.dynamodb
+        interface:
+          type: service
+          operations:
+            - name: CreateTable
+        ```
+
+  interfaceFields:
+    - name: tableName
+      targetKind: aws.dynamodb
+      targetType: table
+      description: The name of the table, if your workload needs one fixed table. Leave it out to let the platform choose or create the table.
+    - name: billingMode
+      targetKind: aws.dynamodb
+      targetType: table
+      description: How read and write capacity is billed and provided. Use provisioned for provisioned capacity, or pay_per_request for on-demand capacity. Leave it out if either mode works.
+    - name: tableClass
+      targetKind: aws.dynamodb
+      targetType: table
+      description: The storage class of the table. Use standard for data that is accessed often, or standard_infrequent_access for data that is accessed less often. Leave it out if either class works.
+    - name: operations
+      targetKind: aws.dynamodb
+      targetType: table
+      description: The DynamoDB operations that your workload calls on this table. List each one once. The platform works out the AWS permissions that they need.
+    - name: tableName
+      targetKind: aws.dynamodb
+      targetType: stream
+      description: The name of the table whose stream your workload reads, if it needs one fixed table. Leave it out to let the platform choose the table.
+    - name: viewType
+      targetKind: aws.dynamodb
+      targetType: stream
+      description: The item image that the stream must include in each record. Leave it out to let the platform choose.
+    - name: operations
+      targetKind: aws.dynamodb
+      targetType: stream
+      description: The DynamoDB Streams operations that your workload calls on this table's stream. List each one once. The platform works out the AWS permissions that they need.
+    - name: operations
+      targetKind: aws.dynamodb
+      targetType: service
+      description: The DynamoDB or DynamoDB Streams operations that your workload calls without binding to one existing table. List each one once. The platform works out the AWS permissions that they need.
+
+  fieldValues:
+    - field: interface.operations[].name
+      targetKind: aws.dynamodb
+      targetType: table
+      values: &dynamodbTableOperations
+        - BatchExecuteStatement
+        - BatchGetItem
+        - BatchWriteItem
+        - CreateBackup
+        - DeleteItem
+        - DeleteResourcePolicy
+        - DeleteTable
+        - DescribeContinuousBackups
+        - DescribeContributorInsights
+        - DescribeKinesisStreamingDestination
+        - DescribeTable
+        - DescribeTableReplicaAutoScaling
+        - DescribeTimeToLive
+        - DisableKinesisStreamingDestination
+        - EnableKinesisStreamingDestination
+        - ExecuteStatement
+        - ExecuteTransaction
+        - ExportTableToPointInTime
+        - GetItem
+        - GetResourcePolicy
+        - ListTagsOfResource
+        - PutItem
+        - PutResourcePolicy
+        - Query
+        - Scan
+        - SearchVectors
+        - StartBulkPutItems
+        - TagResource
+        - TransactGetItems
+        - TransactWriteItems
+        - UntagResource
+        - UpdateContinuousBackups
+        - UpdateContributorInsights
+        - UpdateItem
+        - UpdateKinesisStreamingDestination
+        - UpdateTable
+        - UpdateTableReplicaAutoScaling
+        - UpdateTimeToLive
+      valueDescriptions:
+        BatchExecuteStatement: "Run several PartiQL statements in one call, each against this table."
+        BatchGetItem: "Read several items from one or more tables in one call."
+        BatchWriteItem: "Put or delete several items in one or more tables in one call."
+        CreateBackup: "Create an on-demand backup of this table."
+        DeleteItem: "Delete one item from the table by its primary key."
+        DeleteResourcePolicy: "Remove the resource-based policy attached to this table."
+        DeleteTable: "Delete this table and all of its items."
+        DescribeContinuousBackups: "Read the point-in-time recovery and continuous backup status of this table."
+        DescribeContributorInsights: "Read the CloudWatch Contributor Insights status for this table or one of its indexes."
+        DescribeKinesisStreamingDestination: "Read whether this table sends change data to a Kinesis data stream."
+        DescribeTable: "Read the table's settings, key schema, indexes and status."
+        DescribeTableReplicaAutoScaling: "Read the auto scaling settings for this table's replicas."
+        DescribeTimeToLive: "Read whether Time to Live is enabled for this table."
+        DisableKinesisStreamingDestination: "Stop sending change data from this table to Kinesis."
+        EnableKinesisStreamingDestination: "Start sending change data from this table to Kinesis."
+        ExecuteStatement: "Run one PartiQL statement that reads or writes items in this table."
+        ExecuteTransaction: "Run a set of PartiQL statements as one all-or-nothing transaction."
+        ExportTableToPointInTime: "Export this table's data at a chosen point in time to an S3 bucket."
+        GetItem: "Read one item from the table by its primary key."
+        GetResourcePolicy: "Read the resource-based policy attached to this table."
+        ListTagsOfResource: "List the tags on this table."
+        PutItem: "Create an item, or replace an existing item in the table."
+        PutResourcePolicy: "Attach or replace the resource-based policy for this table."
+        Query: "Read items that share a partition key, optionally using a sort key condition."
+        Scan: "Read every item in the table, optionally filtering the results."
+        SearchVectors: "Run a similarity search over a vector index associated with this table."
+        StartBulkPutItems: "Start an asynchronous bulk load of items from Amazon S3 into this table."
+        TagResource: "Add or update tags on this table."
+        TransactGetItems: "Read items from one or more tables as one all-or-nothing transaction."
+        TransactWriteItems: "Put, update or delete items in one or more tables as one all-or-nothing transaction."
+        UntagResource: "Remove tags from this table."
+        UpdateContinuousBackups: "Enable or disable point-in-time recovery for this table."
+        UpdateContributorInsights: "Enable or disable CloudWatch Contributor Insights for this table or one of its indexes."
+        UpdateItem: "Change an existing item, or create a new item, in the table."
+        UpdateKinesisStreamingDestination: "Change how this table replicates change data to Kinesis."
+        UpdateTable: "Change this table's capacity, indexes, streams or other settings."
+        UpdateTableReplicaAutoScaling: "Change the auto scaling settings for this table's replicas."
+        UpdateTimeToLive: "Enable or disable Time to Live for this table."
+    - field: interface.operations[].name
+      targetKind: aws.dynamodb
+      targetType: stream
+      values: &dynamodbStreamOperations
+        - DescribeStream
+        - GetRecords
+        - GetShardIterator
+      valueDescriptions:
+        DescribeStream: "Read the stream's status, ARN and shards."
+        GetRecords: "Read change records from one shard of the stream."
+        GetShardIterator: "Get a shard iterator that says where to start reading records."
+    - field: interface.operations[].name
+      targetKind: aws.dynamodb
+      targetType: service
+      values: &dynamodbServiceOperations
+        - CancelBulkOperation
+        - CreateGlobalTable
+        - CreateTable
+        - DeleteBackup
+        - DescribeBackup
+        - DescribeBulkOperation
+        - DescribeEndpoints
+        - DescribeExport
+        - DescribeGlobalTable
+        - DescribeGlobalTableSettings
+        - DescribeImport
+        - DescribeLimits
+        - ImportTable
+        - ListBackups
+        - ListBulkOperations
+        - ListContributorInsights
+        - ListExports
+        - ListGlobalTables
+        - ListImports
+        - ListStreams
+        - ListTables
+        - RestoreTableFromBackup
+        - RestoreTableToPointInTime
+        - UpdateGlobalTable
+        - UpdateGlobalTableSettings
+      valueDescriptions:
+        CancelBulkOperation: "Cancel a running bulk operation."
+        CreateGlobalTable: "Create a global table from replicas in several Regions."
+        CreateTable: "Create a new table in the AWS account and Region."
+        DeleteBackup: "Delete an existing backup of a table."
+        DescribeBackup: "Read the details of one backup."
+        DescribeBulkOperation: "Read the status and details of one bulk operation."
+        DescribeEndpoints: "Read the regional DynamoDB endpoint information."
+        DescribeExport: "Read the status and details of one table export."
+        DescribeGlobalTable: "Read the replicas and settings of a global table."
+        DescribeGlobalTableSettings: "Read the Region-specific settings of a global table."
+        DescribeImport: "Read the status and details of one table import."
+        DescribeLimits: "Read the account's provisioned capacity quotas for this Region."
+        ImportTable: "Create a new table and import its data from an S3 bucket."
+        ListBackups: "List the backups in the AWS account and Region."
+        ListBulkOperations: "List the bulk operations started in the AWS account and Region."
+        ListContributorInsights: "List the Contributor Insights status for tables and indexes in the account."
+        ListExports: "List the completed table exports in the AWS account and Region."
+        ListGlobalTables: "List the global tables that have a replica in the Region."
+        ListImports: "List the completed table imports in the AWS account and Region."
+        ListStreams: "List the DynamoDB stream ARNs in the AWS account and Region."
+        ListTables: "List the tables in the AWS account and Region."
+        RestoreTableFromBackup: "Create a new table from an existing backup."
+        RestoreTableToPointInTime: "Create a new table restored to an earlier point in time."
+        UpdateGlobalTable: "Add or remove replicas in a global table."
+        UpdateGlobalTableSettings: "Change the Region-specific settings of a global table."
+    - field: interface.billingMode
+      targetKind: aws.dynamodb
+      targetType: table
+      values: [provisioned, pay_per_request]
+      valueDescriptions:
+        provisioned: "The table uses provisioned read and write capacity."
+        pay_per_request: "The table uses on-demand capacity and bills per request instead of provisioned capacity."
+    - field: interface.tableClass
+      targetKind: aws.dynamodb
+      targetType: table
+      values: [standard, standard_infrequent_access]
+      valueDescriptions:
+        standard: "The table uses the Standard table class for data that is accessed often."
+        standard_infrequent_access: "The table uses the Standard-Infrequent Access table class for data that is accessed less often."
+    - field: interface.viewType
+      targetKind: aws.dynamodb
+      targetType: stream
+      values: [keys_only, new_image, old_image, new_and_old_images]
+      valueDescriptions:
+        keys_only: "The stream records only the key attributes of each changed item."
+        new_image: "The stream records the whole item after it changed."
+        old_image: "The stream records the whole item before it changed."
+        new_and_old_images: "The stream records the whole item both before and after it changed."
+
+  schemas:
+    - id: aws-dynamodb-table-interface
+      appliesToKind: aws.dynamodb
+      appliesToInterfaceType: table
+      description: "Checks a table Condition. Fields from other extensions are allowed."
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        description: "A table Condition is for aws.dynamodb and lists at least one operation on one existing table, each one once."
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            description: "Always aws.dynamodb."
+            const: aws.dynamodb
+          interface:
+            description: "The DynamoDB table that your workload uses. Every setting that you write must be true for the real table."
+            type: object
+            required: [type, operations]
+            properties:
+              type:
+                description: "Always table."
+                const: table
+              tableName:
+                description: "The name of the table, from 3 to 255 characters. Leave it out to let the platform choose or create the table."
+                type: string
+                minLength: 3
+                maxLength: 255
+                pattern: '^[a-zA-Z0-9_.-]+$'
+              billingMode:
+                description: "provisioned or pay_per_request. Leave it out if either billing mode works."
+                type: string
+                enum: [provisioned, pay_per_request]
+              tableClass:
+                description: "standard or standard_infrequent_access. Leave it out if either table class works."
+                type: string
+                enum: [standard, standard_infrequent_access]
+              operations:
+                description: "The operations that your workload calls on this table. List at least one, each one once. Patterns are not allowed."
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  description: "One operation, given by its name. No other fields are allowed."
+                  type: object
+                  required: [name]
+                  properties:
+                    name: {description: "The name of a DynamoDB operation that works on one table, such as GetItem or Query.", type: string, enum: *dynamodbTableOperations}
+                  additionalProperties: false
+            additionalProperties: true
+        additionalProperties: true
+
+    - id: aws-dynamodb-stream-interface
+      appliesToKind: aws.dynamodb
+      appliesToInterfaceType: stream
+      description: "Checks a stream Condition. Fields from other extensions are allowed."
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        description: "A stream Condition is for aws.dynamodb and lists at least one DynamoDB Streams operation on one table's stream, each one once."
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            description: "Always aws.dynamodb."
+            const: aws.dynamodb
+          interface:
+            description: "The change stream of one DynamoDB table that your workload reads. Every setting that you write must be true for the real stream."
+            type: object
+            required: [type, operations]
+            properties:
+              type:
+                description: "Always stream."
+                const: stream
+              tableName:
+                description: "The name of the table whose stream is read, from 3 to 255 characters. Leave it out to let the platform choose the table."
+                type: string
+                minLength: 3
+                maxLength: 255
+                pattern: '^[a-zA-Z0-9_.-]+$'
+              viewType:
+                description: "keys_only, new_image, old_image or new_and_old_images. Leave it out to let the platform choose what stream records include."
+                type: string
+                enum: [keys_only, new_image, old_image, new_and_old_images]
+              operations:
+                description: "The DynamoDB Streams operations that your workload calls on this stream. List at least one, each one once. Patterns are not allowed."
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  description: "One operation, given by its name. No other fields are allowed."
+                  type: object
+                  required: [name]
+                  properties:
+                    name: {description: "DescribeStream, GetRecords or GetShardIterator.", type: string, enum: *dynamodbStreamOperations}
+                  additionalProperties: false
+            additionalProperties: true
+        additionalProperties: true
+
+    - id: aws-dynamodb-service-interface
+      appliesToKind: aws.dynamodb
+      appliesToInterfaceType: service
+      description: "Checks a service Condition. Fields from other extensions are allowed."
+      schema:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        description: "A service Condition is for aws.dynamodb and lists at least one operation that is not bound to one existing table, each one once."
+        type: object
+        required: [kind, interface]
+        properties:
+          kind:
+            description: "Always aws.dynamodb."
+            const: aws.dynamodb
+          interface:
+            description: "Operations that create tables or work with account-level backups, exports, imports, global tables and bulk operations."
+            type: object
+            required: [type, operations]
+            properties:
+              type:
+                description: "Always service."
+                const: service
+              operations:
+                description: "The operations that your workload calls without binding to one existing table. List at least one, each one once. Patterns are not allowed."
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  description: "One operation, given by its name. No other fields are allowed."
+                  type: object
+                  required: [name]
+                  properties:
+                    name: {description: "The name of a DynamoDB or DynamoDB Streams operation that is not bound to one existing table, such as CreateTable or ListTables.", type: string, enum: *dynamodbServiceOperations}
+                  additionalProperties: false
+            additionalProperties: true
+        additionalProperties: true

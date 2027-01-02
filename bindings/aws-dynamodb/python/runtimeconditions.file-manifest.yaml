@@ -1,0 +1,13 @@
+apiVersion: runtimeconditions.io/file-manifest/v1alpha1
+kind: RuntimeConditionsFileManifest
+files:
+    MANIFEST.in: d51e89c4c7c5e16c06d543c7aac32df945dd4f536e578b6ad089b68a6f489fca
+    README.md: c145885ab9a8e24f050616956a1cded97eb2a3dfa23d4c814a26039d07a49fc0
+    pyproject.toml: d0dfda72ebaba5e41bdefc98b2fb4e936ab001aa6e5451c0541ce4af882f7d8e
+    src/runtimeconditions_aws_dynamodb/__init__.py: e55cf72906cae0810415bedf7695cc1663cd4b16d8a57a82fee90d9b98aeb4c0
+    src/runtimeconditions_aws_dynamodb/bindings.py: fbc3150139c9694f895299a98e8b5d8538f1ea2a1225fb49186caccf8d656226
+    src/runtimeconditions_aws_dynamodb/py.typed: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    src/runtimeconditions_aws_dynamodb/runtimeconditions.binding-model.yaml: c74c4c6317639235300abec8ed20c2e8d39435ce47496cba8119005a5b7564ba
+    src/runtimeconditions_aws_dynamodb/runtimeconditions.binding-release.yaml: a7746c286129b6b6a166ddd54ab58bac5479700f8f088c77024ce48ec26d1a3b
+    src/runtimeconditions_aws_dynamodb/runtimeconditions.bindings.yaml: d6a19aa463625d992729bbc026e71096d1f3f5c8d70737688a99c13995103c66
+    src/runtimeconditions_aws_dynamodb/runtimeconditions.extension.yaml: 6c5d5079a67437b1836e64f32b21eec4fa395ffad370ef6d442cef536481f8db

@@ -1,0 +1,27 @@
+apiVersion: runtimeconditions.io/file-manifest/v1alpha1
+kind: RuntimeConditionsFileManifest
+files:
+    README.md: 7ac3e9ef4c28b2ac41a87ac15915bc9c59e6c3a77dd338413e755cbca1aadc17
+    pom.xml: 5bdbc4ffce3b2edc9f20dbae376398350a34e38a32672d61bb67f08810fd4452
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/AwsDynamodbField.java: 126056418a01169b20ab2133587bf02298a6482ef2562c8e67690fba63a8c827
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/BillingMode.java: 7399214eb9c7134e549cd9e21e0524e0c8593e02b1c51ee06bbe81699f4f7c2d
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/Bindings.java: d59fbf343f116e89105fd76899a872539be0b97f4c4ff8bf1da9155bc99b64d3
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/Declaration.java: 13cd42fa664966dc06c4e1f6e08004186546a0faad7eb4aa16f6bc411e6867a8
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/Service.java: 1d0f708016c53fcb63e6a59f1978d64481af83f3f70e6d938a2dcfe1c5858d90
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/ServiceOperations.java: 83a20860a14ed095ff53d4501c3cc594b7fe99e0ecde0aee330e19fda21c6fa3
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/ServiceOperationsItem.java: 657bc086e35e8b67eeb3cbee041edf3cb636b5b826045691d675d32ef807c9ba
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/ServiceOperationsItemName.java: de4a47f160681016b3cf607e594c0b9970f5b0467f49612129889f3d80674ddf
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/Stream.java: 8ed5583eca8c96fc38793a094d42b43fe5367abffc2171e4ae6c6677ceda972a
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/StreamOperations.java: 90a2e4105f78541b7a1976b59edb37137ddbf7f54de767cfd5130476af4ac637
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/StreamOperationsItem.java: 5899e08fb7793a48645205255f8abcfd2acbda46ae70fc6b28b7b5a5adabfc6a
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/StreamOperationsItemName.java: 1065716d0d42017d0e8d9169e5e3c0397b406de61fc68f1108d3e778272e7e1b
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/Table.java: b5df68b74d885694f9ce46b1d0645f2098de660c66a28f9c0526fdbfb7d75071
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/TableClass.java: 9bb70d2393aade0b8d2ea385867142651970cacf0de26b20fcb7b34a01b305bf
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/TableOperations.java: 14e99f8323ec3936e1d2772f94c59e7f7ee601dd945590d6e1b5c27655be5cd8
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/TableOperationsItem.java: cdf16ed52ec9c5dc2b80fd858f042afc67aa13e34840ae2f84513a66c6b810f0
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/TableOperationsItemName.java: 42fdf9f21dc393b02ec257bb7428ebd8c5c0e5080c6a03542007bf58bfe43272
+    src/main/java/io/runtimeconditions/bindings/awsdynamodb/ViewType.java: 03eb418aeb4019b514e2f4a28abe33a09909e9b0a8488fe5d9d676a6693bcf04
+    src/main/resources/runtimeconditions/runtimeconditions.binding-model.yaml: c74c4c6317639235300abec8ed20c2e8d39435ce47496cba8119005a5b7564ba
+    src/main/resources/runtimeconditions/runtimeconditions.bindings.yaml: 8774460aea294042775e1cf401e4bd0997632b6330d1eda153593e232d6aba9b
+    src/main/resources/runtimeconditions/runtimeconditions.extension.yaml: 6c5d5079a67437b1836e64f32b21eec4fa395ffad370ef6d442cef536481f8db
+    src/main/resources/runtimeconditions/runtimeconditions.file-manifest.yaml: d25ef66c08b416cbd88f56f2bb7814b13337189f58879188bbe505b1332e2582

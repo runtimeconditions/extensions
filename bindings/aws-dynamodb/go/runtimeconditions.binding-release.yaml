@@ -1,0 +1,38 @@
+apiVersion: runtimeconditions.io/binding-release/v1alpha1
+dependencyLock:
+    extensions:
+        - id: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          version: 0.1.0
+          sourceSha256: 6c5d5079a67437b1836e64f32b21eec4fa395ffad370ef6d442cef536481f8db
+          semanticSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+          sourceBackend: catalog
+          sourceLocator: catalog:aws/dynamodb/releases/0.1.0/runtimeconditions.extension.yaml
+kind: RuntimeConditionsBindingRelease
+model:
+    apiVersion: runtimeconditions.io/binding-model/v1alpha1
+    semanticSha256: 6c0d62428cb0f12b0d054a7cefec69af4f8575ef9a01e30ac4b446ebb49b79f8
+package:
+    coordinate: runtimeconditions.io/x/aws/dynamodb
+    language: go
+    minimumGoVersion: "1.25"
+    name: dynamodb
+    packageKey: aws-dynamodb
+    publicationMode: github-tag
+    version: v0.1.0
+packageDependencies: []
+provenance:
+    mode: production
+    orchestrator:
+        name: rc
+        version: 0.1.0
+        sha256: 23764404c2196c92518a6560cf511cf4def70ef2ef48a901b67380737754dea9
+    profiler:
+        name: go-rc-profiler
+        version: v0.4.0
+        sha256: bd5a4ea6c28bfea5f6d91742533866b4e13c223edf73a8a71a4edf1de1b6d98e
+    sourceDirectory: bindings/aws-dynamodb/go
+    targetReleaseTag: bindings/aws-dynamodb/go/v0.1.0
+rootExtension:
+    id: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+    version: 0.1.0
+    semanticSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b

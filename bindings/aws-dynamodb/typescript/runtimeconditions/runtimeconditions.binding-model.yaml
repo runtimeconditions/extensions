@@ -1,0 +1,2371 @@
+apiVersion: runtimeconditions.io/binding-model/v1alpha1
+kind: RuntimeConditionsBindingModel
+metadata:
+    semanticSha256: 6c0d62428cb0f12b0d054a7cefec69af4f8575ef9a01e30ac4b446ebb49b79f8
+    normalizer:
+        name: rc-binding-model
+        version: 0.1.0
+        sha256: de7ebd0d2df1f49f086808c1ce471ecf1db02030f83d491ad181352ed93356a7
+coreProfileSchema:
+    id: https://runtimeconditions.io/schemas/profile/0.4.0/runtimeconditions.profile.schema.yaml
+    version: 0.4.0
+    semanticSha256: ed447dccefd7507d905b0b6177b1386d8ee96a1d053b731939a9a7ae973d5af1
+rootExtension:
+    id: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+    version: 0.1.0
+    semanticSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+extensions:
+    - id: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+      version: 0.1.0
+      semanticSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+      description: |-
+        Use this extension when your workload uses Amazon DynamoDB, the managed NoSQL database service
+        from AWS.
+
+        A DynamoDB table holds items. Each item is identified by a primary key. Your workload can read,
+        write, update and delete items, query or scan a table, use PartiQL and transactions, or consume
+        change records from a table's stream.
+
+        There are three interface types:
+
+        - table: your workload uses one table that already exists. It reads and writes items, queries or
+          scans the table, or changes the table's settings.
+        - stream: your workload reads change records from the stream of one table that already exists.
+        - service: your workload creates tables, or works with account-level backups, exports, imports,
+          global tables and bulk operations. It does not need a table to exist first.
+
+        List the operations that your workload calls, by their DynamoDB API names, such as GetItem or
+        Query. The platform turns them into the right AWS permissions, and finds or creates the table.
+
+        This extension does not ask for an AWS account, a Region, credentials or environment variables.
+        The platform decides those. If your workload needs one fixed table, you can give its name in
+        tableName.
+vocabulary:
+    owners:
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"CancelBulkOperation"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: CancelBulkOperation
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"CreateGlobalTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: CreateGlobalTable
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"CreateTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: CreateTable
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DeleteBackup"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DeleteBackup
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeBackup"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeBackup
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeBulkOperation"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeBulkOperation
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeEndpoints"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeEndpoints
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeExport"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeExport
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeGlobalTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeGlobalTable
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeGlobalTableSettings"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeGlobalTableSettings
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeImport"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeImport
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"DescribeLimits"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: DescribeLimits
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ImportTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ImportTable
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListBackups"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListBackups
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListBulkOperations"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListBulkOperations
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListContributorInsights"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListContributorInsights
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListExports"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListExports
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListGlobalTables"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListGlobalTables
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListImports"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListImports
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListStreams"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListStreams
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"ListTables"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: ListTables
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"RestoreTableFromBackup"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: RestoreTableFromBackup
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"RestoreTableToPointInTime"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: RestoreTableToPointInTime
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"UpdateGlobalTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: UpdateGlobalTable
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name:"UpdateGlobalTableSettings"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          value: UpdateGlobalTableSettings
+        - coordinate: field-domain:aws.dynamodb:stream:interface.operations[].name:"DescribeStream"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.operations[].name
+          value: DescribeStream
+        - coordinate: field-domain:aws.dynamodb:stream:interface.operations[].name:"GetRecords"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.operations[].name
+          value: GetRecords
+        - coordinate: field-domain:aws.dynamodb:stream:interface.operations[].name:"GetShardIterator"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.operations[].name
+          value: GetShardIterator
+        - coordinate: field-domain:aws.dynamodb:stream:interface.viewType:"keys_only"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+          value: keys_only
+        - coordinate: field-domain:aws.dynamodb:stream:interface.viewType:"new_and_old_images"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+          value: new_and_old_images
+        - coordinate: field-domain:aws.dynamodb:stream:interface.viewType:"new_image"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+          value: new_image
+        - coordinate: field-domain:aws.dynamodb:stream:interface.viewType:"old_image"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+          value: old_image
+        - coordinate: field-domain:aws.dynamodb:table:interface.billingMode:"pay_per_request"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.billingMode
+          value: pay_per_request
+        - coordinate: field-domain:aws.dynamodb:table:interface.billingMode:"provisioned"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.billingMode
+          value: provisioned
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"BatchExecuteStatement"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: BatchExecuteStatement
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"BatchGetItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: BatchGetItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"BatchWriteItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: BatchWriteItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"CreateBackup"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: CreateBackup
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DeleteItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DeleteItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DeleteResourcePolicy"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DeleteResourcePolicy
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DeleteTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DeleteTable
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeContinuousBackups"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeContinuousBackups
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeContributorInsights"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeContributorInsights
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeKinesisStreamingDestination"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeKinesisStreamingDestination
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeTable
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeTableReplicaAutoScaling"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeTableReplicaAutoScaling
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DescribeTimeToLive"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DescribeTimeToLive
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"DisableKinesisStreamingDestination"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: DisableKinesisStreamingDestination
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"EnableKinesisStreamingDestination"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: EnableKinesisStreamingDestination
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"ExecuteStatement"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: ExecuteStatement
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"ExecuteTransaction"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: ExecuteTransaction
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"ExportTableToPointInTime"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: ExportTableToPointInTime
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"GetItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: GetItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"GetResourcePolicy"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: GetResourcePolicy
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"ListTagsOfResource"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: ListTagsOfResource
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"PutItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: PutItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"PutResourcePolicy"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: PutResourcePolicy
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"Query"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: Query
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"Scan"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: Scan
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"SearchVectors"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: SearchVectors
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"StartBulkPutItems"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: StartBulkPutItems
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"TagResource"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: TagResource
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"TransactGetItems"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: TransactGetItems
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"TransactWriteItems"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: TransactWriteItems
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UntagResource"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UntagResource
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateContinuousBackups"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateContinuousBackups
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateContributorInsights"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateContributorInsights
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateItem"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateItem
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateKinesisStreamingDestination"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateKinesisStreamingDestination
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateTable"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateTable
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateTableReplicaAutoScaling"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateTableReplicaAutoScaling
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name:"UpdateTimeToLive"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          value: UpdateTimeToLive
+        - coordinate: field-domain:aws.dynamodb:table:interface.tableClass:"standard"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.tableClass
+          value: standard
+        - coordinate: field-domain:aws.dynamodb:table:interface.tableClass:"standard_infrequent_access"
+          category: field-value
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.tableClass
+          value: standard_infrequent_access
+        - coordinate: interface-field:aws.dynamodb:service:operations
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations
+        - coordinate: interface-field:aws.dynamodb:stream:operations
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.operations
+        - coordinate: interface-field:aws.dynamodb:stream:tableName
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.tableName
+        - coordinate: interface-field:aws.dynamodb:stream:viewType
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+        - coordinate: interface-field:aws.dynamodb:table:billingMode
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.billingMode
+        - coordinate: interface-field:aws.dynamodb:table:operations
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations
+        - coordinate: interface-field:aws.dynamodb:table:tableClass
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.tableClass
+        - coordinate: interface-field:aws.dynamodb:table:tableName
+          category: interface-field
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.tableName
+        - coordinate: interface:aws.dynamodb:service
+          category: interface
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+        - coordinate: interface:aws.dynamodb:stream
+          category: interface
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+        - coordinate: interface:aws.dynamodb:table
+          category: interface
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+        - coordinate: kind:aws.dynamodb
+          category: kind
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+    ownedDeclarations:
+        - coordinate: kind:aws.dynamodb
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          description: |-
+            Your workload needs Amazon DynamoDB, and calls the DynamoDB or DynamoDB Streams operations
+            listed in the Condition.
+
+            Example: an orders service that reads and writes items in one table.
+
+            ```condition
+            kind: aws.dynamodb
+            interface:
+              type: table
+              operations:
+                - name: GetItem
+                - name: PutItem
+            ```
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: kind:aws.dynamodb
+    interfaces:
+        - coordinate: interface:aws.dynamodb:service
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          type: service
+          description: |-
+            Your workload creates tables, or works with account-level backups, exports, imports, global
+            tables and bulk operations. It does not need a table to exist first.
+
+            Example: a provisioning tool that creates a table.
+
+            ```condition
+            kind: aws.dynamodb
+            interface:
+              type: service
+              operations:
+                - name: CreateTable
+            ```
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface:aws.dynamodb:service
+        - coordinate: interface:aws.dynamodb:stream
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          type: stream
+          description: |-
+            Your workload reads change records from the stream of one DynamoDB table that already
+            exists.
+
+            Example: a worker that reads new and changed orders from a table stream.
+
+            ```condition
+            kind: aws.dynamodb
+            interface:
+              type: stream
+              viewType: new_and_old_images
+              operations:
+                - name: DescribeStream
+                - name: GetShardIterator
+                - name: GetRecords
+            ```
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface:aws.dynamodb:stream
+        - coordinate: interface:aws.dynamodb:table
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          type: table
+          description: |-
+            Your workload uses one DynamoDB table that already exists. It reads and writes items, queries
+            or scans the table, uses PartiQL and transactions, or changes the table's settings.
+
+            Example: a service that reads one item to serve a product page and updates it when stock
+            changes.
+
+            ```condition
+            kind: aws.dynamodb
+            interface:
+              type: table
+              operations:
+                - name: GetItem
+                - name: UpdateItem
+            ```
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface:aws.dynamodb:table
+    interfaceFields:
+        - coordinate: interface-field:aws.dynamodb:service:operations
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          description: The DynamoDB or DynamoDB Streams operations that your workload calls without binding to one existing table. List each one once. The platform works out the AWS permissions that they need.
+          path: interface.operations
+          segments:
+            - name: interface
+            - name: operations
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:service:operations
+        - coordinate: interface-field:aws.dynamodb:stream:operations
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          description: The DynamoDB Streams operations that your workload calls on this table's stream. List each one once. The platform works out the AWS permissions that they need.
+          path: interface.operations
+          segments:
+            - name: interface
+            - name: operations
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:stream:operations
+        - coordinate: interface-field:aws.dynamodb:stream:tableName
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          description: The name of the table whose stream your workload reads, if it needs one fixed table. Leave it out to let the platform choose the table.
+          path: interface.tableName
+          segments:
+            - name: interface
+            - name: tableName
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:stream:tableName
+        - coordinate: interface-field:aws.dynamodb:stream:viewType
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          description: The item image that the stream must include in each record. Leave it out to let the platform choose.
+          path: interface.viewType
+          segments:
+            - name: interface
+            - name: viewType
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:stream:viewType
+        - coordinate: interface-field:aws.dynamodb:table:billingMode
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          description: How read and write capacity is billed and provided. Use provisioned for provisioned capacity, or pay_per_request for on-demand capacity. Leave it out if either mode works.
+          path: interface.billingMode
+          segments:
+            - name: interface
+            - name: billingMode
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:table:billingMode
+        - coordinate: interface-field:aws.dynamodb:table:operations
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          description: The DynamoDB operations that your workload calls on this table. List each one once. The platform works out the AWS permissions that they need.
+          path: interface.operations
+          segments:
+            - name: interface
+            - name: operations
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:table:operations
+        - coordinate: interface-field:aws.dynamodb:table:tableClass
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          description: The storage class of the table. Use standard for data that is accessed often, or standard_infrequent_access for data that is accessed less often. Leave it out if either class works.
+          path: interface.tableClass
+          segments:
+            - name: interface
+            - name: tableClass
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:table:tableClass
+        - coordinate: interface-field:aws.dynamodb:table:tableName
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          description: The name of the table, if your workload needs one fixed table. Leave it out to let the platform choose or create the table.
+          path: interface.tableName
+          segments:
+            - name: interface
+            - name: tableName
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: interface-field:aws.dynamodb:table:tableName
+    valueDomains:
+        - coordinate: field-domain:aws.dynamodb:service:interface.operations[].name
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: service
+          path: interface.operations[].name
+          segments:
+            - name: interface
+            - name: operations
+              array: true
+            - name: name
+          values:
+            - value: CancelBulkOperation
+              description: Cancel a running bulk operation.
+            - value: CreateGlobalTable
+              description: Create a global table from replicas in several Regions.
+            - value: CreateTable
+              description: Create a new table in the AWS account and Region.
+            - value: DeleteBackup
+              description: Delete an existing backup of a table.
+            - value: DescribeBackup
+              description: Read the details of one backup.
+            - value: DescribeBulkOperation
+              description: Read the status and details of one bulk operation.
+            - value: DescribeEndpoints
+              description: Read the regional DynamoDB endpoint information.
+            - value: DescribeExport
+              description: Read the status and details of one table export.
+            - value: DescribeGlobalTable
+              description: Read the replicas and settings of a global table.
+            - value: DescribeGlobalTableSettings
+              description: Read the Region-specific settings of a global table.
+            - value: DescribeImport
+              description: Read the status and details of one table import.
+            - value: DescribeLimits
+              description: Read the account's provisioned capacity quotas for this Region.
+            - value: ImportTable
+              description: Create a new table and import its data from an S3 bucket.
+            - value: ListBackups
+              description: List the backups in the AWS account and Region.
+            - value: ListBulkOperations
+              description: List the bulk operations started in the AWS account and Region.
+            - value: ListContributorInsights
+              description: List the Contributor Insights status for tables and indexes in the account.
+            - value: ListExports
+              description: List the completed table exports in the AWS account and Region.
+            - value: ListGlobalTables
+              description: List the global tables that have a replica in the Region.
+            - value: ListImports
+              description: List the completed table imports in the AWS account and Region.
+            - value: ListStreams
+              description: List the DynamoDB stream ARNs in the AWS account and Region.
+            - value: ListTables
+              description: List the tables in the AWS account and Region.
+            - value: RestoreTableFromBackup
+              description: Create a new table from an existing backup.
+            - value: RestoreTableToPointInTime
+              description: Create a new table restored to an earlier point in time.
+            - value: UpdateGlobalTable
+              description: Add or remove replicas in a global table.
+            - value: UpdateGlobalTableSettings
+              description: Change the Region-specific settings of a global table.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:service:interface.operations[].name
+        - coordinate: field-domain:aws.dynamodb:stream:interface.operations[].name
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.operations[].name
+          segments:
+            - name: interface
+            - name: operations
+              array: true
+            - name: name
+          values:
+            - value: DescribeStream
+              description: Read the stream's status, ARN and shards.
+            - value: GetRecords
+              description: Read change records from one shard of the stream.
+            - value: GetShardIterator
+              description: Get a shard iterator that says where to start reading records.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:stream:interface.operations[].name
+        - coordinate: field-domain:aws.dynamodb:stream:interface.viewType
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: stream
+          path: interface.viewType
+          segments:
+            - name: interface
+            - name: viewType
+          values:
+            - value: keys_only
+              description: The stream records only the key attributes of each changed item.
+            - value: new_and_old_images
+              description: The stream records the whole item both before and after it changed.
+            - value: new_image
+              description: The stream records the whole item after it changed.
+            - value: old_image
+              description: The stream records the whole item before it changed.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:stream:interface.viewType
+        - coordinate: field-domain:aws.dynamodb:table:interface.billingMode
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.billingMode
+          segments:
+            - name: interface
+            - name: billingMode
+          values:
+            - value: pay_per_request
+              description: The table uses on-demand capacity and bills per request instead of provisioned capacity.
+            - value: provisioned
+              description: The table uses provisioned read and write capacity.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:table:interface.billingMode
+        - coordinate: field-domain:aws.dynamodb:table:interface.operations[].name
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.operations[].name
+          segments:
+            - name: interface
+            - name: operations
+              array: true
+            - name: name
+          values:
+            - value: BatchExecuteStatement
+              description: Run several PartiQL statements in one call, each against this table.
+            - value: BatchGetItem
+              description: Read several items from one or more tables in one call.
+            - value: BatchWriteItem
+              description: Put or delete several items in one or more tables in one call.
+            - value: CreateBackup
+              description: Create an on-demand backup of this table.
+            - value: DeleteItem
+              description: Delete one item from the table by its primary key.
+            - value: DeleteResourcePolicy
+              description: Remove the resource-based policy attached to this table.
+            - value: DeleteTable
+              description: Delete this table and all of its items.
+            - value: DescribeContinuousBackups
+              description: Read the point-in-time recovery and continuous backup status of this table.
+            - value: DescribeContributorInsights
+              description: Read the CloudWatch Contributor Insights status for this table or one of its indexes.
+            - value: DescribeKinesisStreamingDestination
+              description: Read whether this table sends change data to a Kinesis data stream.
+            - value: DescribeTable
+              description: Read the table's settings, key schema, indexes and status.
+            - value: DescribeTableReplicaAutoScaling
+              description: Read the auto scaling settings for this table's replicas.
+            - value: DescribeTimeToLive
+              description: Read whether Time to Live is enabled for this table.
+            - value: DisableKinesisStreamingDestination
+              description: Stop sending change data from this table to Kinesis.
+            - value: EnableKinesisStreamingDestination
+              description: Start sending change data from this table to Kinesis.
+            - value: ExecuteStatement
+              description: Run one PartiQL statement that reads or writes items in this table.
+            - value: ExecuteTransaction
+              description: Run a set of PartiQL statements as one all-or-nothing transaction.
+            - value: ExportTableToPointInTime
+              description: Export this table's data at a chosen point in time to an S3 bucket.
+            - value: GetItem
+              description: Read one item from the table by its primary key.
+            - value: GetResourcePolicy
+              description: Read the resource-based policy attached to this table.
+            - value: ListTagsOfResource
+              description: List the tags on this table.
+            - value: PutItem
+              description: Create an item, or replace an existing item in the table.
+            - value: PutResourcePolicy
+              description: Attach or replace the resource-based policy for this table.
+            - value: Query
+              description: Read items that share a partition key, optionally using a sort key condition.
+            - value: Scan
+              description: Read every item in the table, optionally filtering the results.
+            - value: SearchVectors
+              description: Run a similarity search over a vector index associated with this table.
+            - value: StartBulkPutItems
+              description: Start an asynchronous bulk load of items from Amazon S3 into this table.
+            - value: TagResource
+              description: Add or update tags on this table.
+            - value: TransactGetItems
+              description: Read items from one or more tables as one all-or-nothing transaction.
+            - value: TransactWriteItems
+              description: Put, update or delete items in one or more tables as one all-or-nothing transaction.
+            - value: UntagResource
+              description: Remove tags from this table.
+            - value: UpdateContinuousBackups
+              description: Enable or disable point-in-time recovery for this table.
+            - value: UpdateContributorInsights
+              description: Enable or disable CloudWatch Contributor Insights for this table or one of its indexes.
+            - value: UpdateItem
+              description: Change an existing item, or create a new item, in the table.
+            - value: UpdateKinesisStreamingDestination
+              description: Change how this table replicates change data to Kinesis.
+            - value: UpdateTable
+              description: Change this table's capacity, indexes, streams or other settings.
+            - value: UpdateTableReplicaAutoScaling
+              description: Change the auto scaling settings for this table's replicas.
+            - value: UpdateTimeToLive
+              description: Enable or disable Time to Live for this table.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:table:interface.operations[].name
+        - coordinate: field-domain:aws.dynamodb:table:interface.tableClass
+          owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+          kind: aws.dynamodb
+          interfaceType: table
+          path: interface.tableClass
+          segments:
+            - name: interface
+            - name: tableClass
+          values:
+            - value: standard
+              description: The table uses the Standard table class for data that is accessed often.
+            - value: standard_infrequent_access
+              description: The table uses the Standard-Infrequent Access table class for data that is accessed less often.
+          provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: field-domain:aws.dynamodb:table:interface.tableClass
+scopes:
+    - coordinate: aws.dynamodb:service
+      kind: aws.dynamodb
+      interfaceType: service
+      applicableSchemas:
+        - https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: CancelBulkOperation
+                                          description: Cancel a running bulk operation.
+                                        - value: CreateGlobalTable
+                                          description: Create a global table from replicas in several Regions.
+                                        - value: CreateTable
+                                          description: Create a new table in the AWS account and Region.
+                                        - value: DeleteBackup
+                                          description: Delete an existing backup of a table.
+                                        - value: DescribeBackup
+                                          description: Read the details of one backup.
+                                        - value: DescribeBulkOperation
+                                          description: Read the status and details of one bulk operation.
+                                        - value: DescribeEndpoints
+                                          description: Read the regional DynamoDB endpoint information.
+                                        - value: DescribeExport
+                                          description: Read the status and details of one table export.
+                                        - value: DescribeGlobalTable
+                                          description: Read the replicas and settings of a global table.
+                                        - value: DescribeGlobalTableSettings
+                                          description: Read the Region-specific settings of a global table.
+                                        - value: DescribeImport
+                                          description: Read the status and details of one table import.
+                                        - value: DescribeLimits
+                                          description: Read the account's provisioned capacity quotas for this Region.
+                                        - value: ImportTable
+                                          description: Create a new table and import its data from an S3 bucket.
+                                        - value: ListBackups
+                                          description: List the backups in the AWS account and Region.
+                                        - value: ListBulkOperations
+                                          description: List the bulk operations started in the AWS account and Region.
+                                        - value: ListContributorInsights
+                                          description: List the Contributor Insights status for tables and indexes in the account.
+                                        - value: ListExports
+                                          description: List the completed table exports in the AWS account and Region.
+                                        - value: ListGlobalTables
+                                          description: List the global tables that have a replica in the Region.
+                                        - value: ListImports
+                                          description: List the completed table imports in the AWS account and Region.
+                                        - value: ListStreams
+                                          description: List the DynamoDB stream ARNs in the AWS account and Region.
+                                        - value: ListTables
+                                          description: List the tables in the AWS account and Region.
+                                        - value: RestoreTableFromBackup
+                                          description: Create a new table from an existing backup.
+                                        - value: RestoreTableToPointInTime
+                                          description: Create a new table restored to an earlier point in time.
+                                        - value: UpdateGlobalTable
+                                          description: Add or remove replicas in a global table.
+                                        - value: UpdateGlobalTableSettings
+                                          description: Change the Region-specific settings of a global table.
+                                    description: The name of a DynamoDB or DynamoDB Streams operation that is not bound to one existing table, such as CreateTable or ListTables.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB or DynamoDB Streams operations that your workload calls without binding to one existing table. List each one once. The platform works out the AWS permissions that they need.
+
+                            The operations that your workload calls without binding to one existing table. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                        jsonPointer: /properties/interface/properties/operations
+                description: |-
+                    Your workload creates tables, or works with account-level backups, exports, imports, global
+                    tables and bulk operations. It does not need a table to exist first.
+
+                    Example: a provisioning tool that creates a table.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: service
+                      operations:
+                        - name: CreateTable
+                    ```
+
+                    Operations that create tables or work with account-level backups, exports, imports, global tables and bulk operations.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                jsonPointer: /properties/interface
+        description: A service Condition is for aws.dynamodb and lists at least one operation that is not bound to one existing table, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+    - coordinate: aws.dynamodb:stream
+      kind: aws.dynamodb
+      interfaceType: stream
+      applicableSchemas:
+        - https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: DescribeStream
+                                          description: Read the stream's status, ARN and shards.
+                                        - value: GetRecords
+                                          description: Read change records from one shard of the stream.
+                                        - value: GetShardIterator
+                                          description: Get a shard iterator that says where to start reading records.
+                                    description: DescribeStream, GetRecords or GetShardIterator.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB Streams operations that your workload calls on this table's stream. List each one once. The platform works out the AWS permissions that they need.
+
+                            The DynamoDB Streams operations that your workload calls on this stream. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/operations
+                    - name: tableName
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        constraints:
+                            maxLength: 255
+                            minLength: 3
+                            pattern: ^[a-zA-Z0-9_.-]+$
+                        description: |-
+                            The name of the table whose stream your workload reads, if it needs one fixed table. Leave it out to let the platform choose the table.
+
+                            The name of the table whose stream is read, from 3 to 255 characters. Leave it out to let the platform choose the table.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/tableName
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/tableName
+                    - name: viewType
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: keys_only
+                              description: The stream records only the key attributes of each changed item.
+                            - value: new_and_old_images
+                              description: The stream records the whole item both before and after it changed.
+                            - value: new_image
+                              description: The stream records the whole item after it changed.
+                            - value: old_image
+                              description: The stream records the whole item before it changed.
+                        description: |-
+                            The item image that the stream must include in each record. Leave it out to let the platform choose.
+
+                            keys_only, new_image, old_image or new_and_old_images. Leave it out to let the platform choose what stream records include.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/viewType
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/viewType
+                description: |-
+                    Your workload reads change records from the stream of one DynamoDB table that already
+                    exists.
+
+                    Example: a worker that reads new and changed orders from a table stream.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: stream
+                      viewType: new_and_old_images
+                      operations:
+                        - name: DescribeStream
+                        - name: GetShardIterator
+                        - name: GetRecords
+                    ```
+
+                    The change stream of one DynamoDB table that your workload reads. Every setting that you write must be true for the real stream.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                jsonPointer: /properties/interface
+        description: A stream Condition is for aws.dynamodb and lists at least one DynamoDB Streams operation on one table's stream, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+    - coordinate: aws.dynamodb:table
+      kind: aws.dynamodb
+      interfaceType: table
+      applicableSchemas:
+        - https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: billingMode
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: pay_per_request
+                              description: The table uses on-demand capacity and bills per request instead of provisioned capacity.
+                            - value: provisioned
+                              description: The table uses provisioned read and write capacity.
+                        description: |-
+                            How read and write capacity is billed and provided. Use provisioned for provisioned capacity, or pay_per_request for on-demand capacity. Leave it out if either mode works.
+
+                            provisioned or pay_per_request. Leave it out if either billing mode works.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/billingMode
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/billingMode
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: BatchExecuteStatement
+                                          description: Run several PartiQL statements in one call, each against this table.
+                                        - value: BatchGetItem
+                                          description: Read several items from one or more tables in one call.
+                                        - value: BatchWriteItem
+                                          description: Put or delete several items in one or more tables in one call.
+                                        - value: CreateBackup
+                                          description: Create an on-demand backup of this table.
+                                        - value: DeleteItem
+                                          description: Delete one item from the table by its primary key.
+                                        - value: DeleteResourcePolicy
+                                          description: Remove the resource-based policy attached to this table.
+                                        - value: DeleteTable
+                                          description: Delete this table and all of its items.
+                                        - value: DescribeContinuousBackups
+                                          description: Read the point-in-time recovery and continuous backup status of this table.
+                                        - value: DescribeContributorInsights
+                                          description: Read the CloudWatch Contributor Insights status for this table or one of its indexes.
+                                        - value: DescribeKinesisStreamingDestination
+                                          description: Read whether this table sends change data to a Kinesis data stream.
+                                        - value: DescribeTable
+                                          description: Read the table's settings, key schema, indexes and status.
+                                        - value: DescribeTableReplicaAutoScaling
+                                          description: Read the auto scaling settings for this table's replicas.
+                                        - value: DescribeTimeToLive
+                                          description: Read whether Time to Live is enabled for this table.
+                                        - value: DisableKinesisStreamingDestination
+                                          description: Stop sending change data from this table to Kinesis.
+                                        - value: EnableKinesisStreamingDestination
+                                          description: Start sending change data from this table to Kinesis.
+                                        - value: ExecuteStatement
+                                          description: Run one PartiQL statement that reads or writes items in this table.
+                                        - value: ExecuteTransaction
+                                          description: Run a set of PartiQL statements as one all-or-nothing transaction.
+                                        - value: ExportTableToPointInTime
+                                          description: Export this table's data at a chosen point in time to an S3 bucket.
+                                        - value: GetItem
+                                          description: Read one item from the table by its primary key.
+                                        - value: GetResourcePolicy
+                                          description: Read the resource-based policy attached to this table.
+                                        - value: ListTagsOfResource
+                                          description: List the tags on this table.
+                                        - value: PutItem
+                                          description: Create an item, or replace an existing item in the table.
+                                        - value: PutResourcePolicy
+                                          description: Attach or replace the resource-based policy for this table.
+                                        - value: Query
+                                          description: Read items that share a partition key, optionally using a sort key condition.
+                                        - value: Scan
+                                          description: Read every item in the table, optionally filtering the results.
+                                        - value: SearchVectors
+                                          description: Run a similarity search over a vector index associated with this table.
+                                        - value: StartBulkPutItems
+                                          description: Start an asynchronous bulk load of items from Amazon S3 into this table.
+                                        - value: TagResource
+                                          description: Add or update tags on this table.
+                                        - value: TransactGetItems
+                                          description: Read items from one or more tables as one all-or-nothing transaction.
+                                        - value: TransactWriteItems
+                                          description: Put, update or delete items in one or more tables as one all-or-nothing transaction.
+                                        - value: UntagResource
+                                          description: Remove tags from this table.
+                                        - value: UpdateContinuousBackups
+                                          description: Enable or disable point-in-time recovery for this table.
+                                        - value: UpdateContributorInsights
+                                          description: Enable or disable CloudWatch Contributor Insights for this table or one of its indexes.
+                                        - value: UpdateItem
+                                          description: Change an existing item, or create a new item, in the table.
+                                        - value: UpdateKinesisStreamingDestination
+                                          description: Change how this table replicates change data to Kinesis.
+                                        - value: UpdateTable
+                                          description: Change this table's capacity, indexes, streams or other settings.
+                                        - value: UpdateTableReplicaAutoScaling
+                                          description: Change the auto scaling settings for this table's replicas.
+                                        - value: UpdateTimeToLive
+                                          description: Enable or disable Time to Live for this table.
+                                    description: The name of a DynamoDB operation that works on one table, such as GetItem or Query.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB operations that your workload calls on this table. List each one once. The platform works out the AWS permissions that they need.
+
+                            The operations that your workload calls on this table. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/operations
+                    - name: tableClass
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: standard
+                              description: The table uses the Standard table class for data that is accessed often.
+                            - value: standard_infrequent_access
+                              description: The table uses the Standard-Infrequent Access table class for data that is accessed less often.
+                        description: |-
+                            The storage class of the table. Use standard for data that is accessed often, or standard_infrequent_access for data that is accessed less often. Leave it out if either class works.
+
+                            standard or standard_infrequent_access. Leave it out if either table class works.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/tableClass
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/tableClass
+                    - name: tableName
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        constraints:
+                            maxLength: 255
+                            minLength: 3
+                            pattern: ^[a-zA-Z0-9_.-]+$
+                        description: |-
+                            The name of the table, if your workload needs one fixed table. Leave it out to let the platform choose or create the table.
+
+                            The name of the table, from 3 to 255 characters. Leave it out to let the platform choose or create the table.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/tableName
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/tableName
+                description: |-
+                    Your workload uses one DynamoDB table that already exists. It reads and writes items, queries
+                    or scans the table, uses PartiQL and transactions, or changes the table's settings.
+
+                    Example: a service that reads one item to serve a product page and updates it when stock
+                    changes.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: table
+                      operations:
+                        - name: GetItem
+                        - name: UpdateItem
+                    ```
+
+                    The DynamoDB table that your workload uses. Every setting that you write must be true for the real table.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                jsonPointer: /properties/interface
+        description: A table Condition is for aws.dynamodb and lists at least one operation on one existing table, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+schemas:
+    - coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+      owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+      id: aws-dynamodb-service-interface
+      kind: aws.dynamodb
+      interfaceType: service
+      exact:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        additionalProperties: true
+        description: A service Condition is for aws.dynamodb and lists at least one operation that is not bound to one existing table, each one once.
+        properties:
+            interface:
+                additionalProperties: true
+                description: Operations that create tables or work with account-level backups, exports, imports, global tables and bulk operations.
+                properties:
+                    operations:
+                        description: The operations that your workload calls without binding to one existing table. List at least one, each one once. Patterns are not allowed.
+                        items:
+                            additionalProperties: false
+                            description: One operation, given by its name. No other fields are allowed.
+                            properties:
+                                name:
+                                    description: The name of a DynamoDB or DynamoDB Streams operation that is not bound to one existing table, such as CreateTable or ListTables.
+                                    enum:
+                                        - CancelBulkOperation
+                                        - CreateGlobalTable
+                                        - CreateTable
+                                        - DeleteBackup
+                                        - DescribeBackup
+                                        - DescribeBulkOperation
+                                        - DescribeEndpoints
+                                        - DescribeExport
+                                        - DescribeGlobalTable
+                                        - DescribeGlobalTableSettings
+                                        - DescribeImport
+                                        - DescribeLimits
+                                        - ImportTable
+                                        - ListBackups
+                                        - ListBulkOperations
+                                        - ListContributorInsights
+                                        - ListExports
+                                        - ListGlobalTables
+                                        - ListImports
+                                        - ListStreams
+                                        - ListTables
+                                        - RestoreTableFromBackup
+                                        - RestoreTableToPointInTime
+                                        - UpdateGlobalTable
+                                        - UpdateGlobalTableSettings
+                                    type: string
+                            required:
+                                - name
+                            type: object
+                        minItems: 1
+                        type: array
+                        uniqueItems: true
+                    type:
+                        const: service
+                        description: Always service.
+                required:
+                    - operations
+                    - type
+                type: object
+            kind:
+                const: aws.dynamodb
+                description: Always aws.dynamodb.
+        required:
+            - interface
+            - kind
+        type: object
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: CancelBulkOperation
+                                          description: Cancel a running bulk operation.
+                                        - value: CreateGlobalTable
+                                          description: Create a global table from replicas in several Regions.
+                                        - value: CreateTable
+                                          description: Create a new table in the AWS account and Region.
+                                        - value: DeleteBackup
+                                          description: Delete an existing backup of a table.
+                                        - value: DescribeBackup
+                                          description: Read the details of one backup.
+                                        - value: DescribeBulkOperation
+                                          description: Read the status and details of one bulk operation.
+                                        - value: DescribeEndpoints
+                                          description: Read the regional DynamoDB endpoint information.
+                                        - value: DescribeExport
+                                          description: Read the status and details of one table export.
+                                        - value: DescribeGlobalTable
+                                          description: Read the replicas and settings of a global table.
+                                        - value: DescribeGlobalTableSettings
+                                          description: Read the Region-specific settings of a global table.
+                                        - value: DescribeImport
+                                          description: Read the status and details of one table import.
+                                        - value: DescribeLimits
+                                          description: Read the account's provisioned capacity quotas for this Region.
+                                        - value: ImportTable
+                                          description: Create a new table and import its data from an S3 bucket.
+                                        - value: ListBackups
+                                          description: List the backups in the AWS account and Region.
+                                        - value: ListBulkOperations
+                                          description: List the bulk operations started in the AWS account and Region.
+                                        - value: ListContributorInsights
+                                          description: List the Contributor Insights status for tables and indexes in the account.
+                                        - value: ListExports
+                                          description: List the completed table exports in the AWS account and Region.
+                                        - value: ListGlobalTables
+                                          description: List the global tables that have a replica in the Region.
+                                        - value: ListImports
+                                          description: List the completed table imports in the AWS account and Region.
+                                        - value: ListStreams
+                                          description: List the DynamoDB stream ARNs in the AWS account and Region.
+                                        - value: ListTables
+                                          description: List the tables in the AWS account and Region.
+                                        - value: RestoreTableFromBackup
+                                          description: Create a new table from an existing backup.
+                                        - value: RestoreTableToPointInTime
+                                          description: Create a new table restored to an earlier point in time.
+                                        - value: UpdateGlobalTable
+                                          description: Add or remove replicas in a global table.
+                                        - value: UpdateGlobalTableSettings
+                                          description: Change the Region-specific settings of a global table.
+                                    description: The name of a DynamoDB or DynamoDB Streams operation that is not bound to one existing table, such as CreateTable or ListTables.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB or DynamoDB Streams operations that your workload calls without binding to one existing table. List each one once. The platform works out the AWS permissions that they need.
+
+                            The operations that your workload calls without binding to one existing table. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                        jsonPointer: /properties/interface/properties/operations
+                description: |-
+                    Your workload creates tables, or works with account-level backups, exports, imports, global
+                    tables and bulk operations. It does not need a table to exist first.
+
+                    Example: a provisioning tool that creates a table.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: service
+                      operations:
+                        - name: CreateTable
+                    ```
+
+                    Operations that create tables or work with account-level backups, exports, imports, global tables and bulk operations.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+                jsonPointer: /properties/interface
+        description: A service Condition is for aws.dynamodb and lists at least one operation that is not bound to one existing table, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+      provenance:
+        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-service-interface
+    - coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+      owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+      id: aws-dynamodb-stream-interface
+      kind: aws.dynamodb
+      interfaceType: stream
+      exact:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        additionalProperties: true
+        description: A stream Condition is for aws.dynamodb and lists at least one DynamoDB Streams operation on one table's stream, each one once.
+        properties:
+            interface:
+                additionalProperties: true
+                description: The change stream of one DynamoDB table that your workload reads. Every setting that you write must be true for the real stream.
+                properties:
+                    operations:
+                        description: The DynamoDB Streams operations that your workload calls on this stream. List at least one, each one once. Patterns are not allowed.
+                        items:
+                            additionalProperties: false
+                            description: One operation, given by its name. No other fields are allowed.
+                            properties:
+                                name:
+                                    description: DescribeStream, GetRecords or GetShardIterator.
+                                    enum:
+                                        - DescribeStream
+                                        - GetRecords
+                                        - GetShardIterator
+                                    type: string
+                            required:
+                                - name
+                            type: object
+                        minItems: 1
+                        type: array
+                        uniqueItems: true
+                    tableName:
+                        description: The name of the table whose stream is read, from 3 to 255 characters. Leave it out to let the platform choose the table.
+                        maxLength: 255
+                        minLength: 3
+                        pattern: ^[a-zA-Z0-9_.-]+$
+                        type: string
+                    type:
+                        const: stream
+                        description: Always stream.
+                    viewType:
+                        description: keys_only, new_image, old_image or new_and_old_images. Leave it out to let the platform choose what stream records include.
+                        enum:
+                            - keys_only
+                            - new_and_old_images
+                            - new_image
+                            - old_image
+                        type: string
+                required:
+                    - operations
+                    - type
+                type: object
+            kind:
+                const: aws.dynamodb
+                description: Always aws.dynamodb.
+        required:
+            - interface
+            - kind
+        type: object
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: DescribeStream
+                                          description: Read the stream's status, ARN and shards.
+                                        - value: GetRecords
+                                          description: Read change records from one shard of the stream.
+                                        - value: GetShardIterator
+                                          description: Get a shard iterator that says where to start reading records.
+                                    description: DescribeStream, GetRecords or GetShardIterator.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB Streams operations that your workload calls on this table's stream. List each one once. The platform works out the AWS permissions that they need.
+
+                            The DynamoDB Streams operations that your workload calls on this stream. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/operations
+                    - name: tableName
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        constraints:
+                            maxLength: 255
+                            minLength: 3
+                            pattern: ^[a-zA-Z0-9_.-]+$
+                        description: |-
+                            The name of the table whose stream your workload reads, if it needs one fixed table. Leave it out to let the platform choose the table.
+
+                            The name of the table whose stream is read, from 3 to 255 characters. Leave it out to let the platform choose the table.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/tableName
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/tableName
+                    - name: viewType
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: keys_only
+                              description: The stream records only the key attributes of each changed item.
+                            - value: new_and_old_images
+                              description: The stream records the whole item both before and after it changed.
+                            - value: new_image
+                              description: The stream records the whole item after it changed.
+                            - value: old_image
+                              description: The stream records the whole item before it changed.
+                        description: |-
+                            The item image that the stream must include in each record. Leave it out to let the platform choose.
+
+                            keys_only, new_image, old_image or new_and_old_images. Leave it out to let the platform choose what stream records include.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                            jsonPointer: /properties/interface/properties/viewType
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                        jsonPointer: /properties/interface/properties/viewType
+                description: |-
+                    Your workload reads change records from the stream of one DynamoDB table that already
+                    exists.
+
+                    Example: a worker that reads new and changed orders from a table stream.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: stream
+                      viewType: new_and_old_images
+                      operations:
+                        - name: DescribeStream
+                        - name: GetShardIterator
+                        - name: GetRecords
+                    ```
+
+                    The change stream of one DynamoDB table that your workload reads. Every setting that you write must be true for the real stream.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+                jsonPointer: /properties/interface
+        description: A stream Condition is for aws.dynamodb and lists at least one DynamoDB Streams operation on one table's stream, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+      provenance:
+        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-stream-interface
+    - coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+      owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+      id: aws-dynamodb-table-interface
+      kind: aws.dynamodb
+      interfaceType: table
+      exact:
+        $schema: https://json-schema.org/draft/2020-12/schema
+        additionalProperties: true
+        description: A table Condition is for aws.dynamodb and lists at least one operation on one existing table, each one once.
+        properties:
+            interface:
+                additionalProperties: true
+                description: The DynamoDB table that your workload uses. Every setting that you write must be true for the real table.
+                properties:
+                    billingMode:
+                        description: provisioned or pay_per_request. Leave it out if either billing mode works.
+                        enum:
+                            - pay_per_request
+                            - provisioned
+                        type: string
+                    operations:
+                        description: The operations that your workload calls on this table. List at least one, each one once. Patterns are not allowed.
+                        items:
+                            additionalProperties: false
+                            description: One operation, given by its name. No other fields are allowed.
+                            properties:
+                                name:
+                                    description: The name of a DynamoDB operation that works on one table, such as GetItem or Query.
+                                    enum:
+                                        - BatchExecuteStatement
+                                        - BatchGetItem
+                                        - BatchWriteItem
+                                        - CreateBackup
+                                        - DeleteItem
+                                        - DeleteResourcePolicy
+                                        - DeleteTable
+                                        - DescribeContinuousBackups
+                                        - DescribeContributorInsights
+                                        - DescribeKinesisStreamingDestination
+                                        - DescribeTable
+                                        - DescribeTableReplicaAutoScaling
+                                        - DescribeTimeToLive
+                                        - DisableKinesisStreamingDestination
+                                        - EnableKinesisStreamingDestination
+                                        - ExecuteStatement
+                                        - ExecuteTransaction
+                                        - ExportTableToPointInTime
+                                        - GetItem
+                                        - GetResourcePolicy
+                                        - ListTagsOfResource
+                                        - PutItem
+                                        - PutResourcePolicy
+                                        - Query
+                                        - Scan
+                                        - SearchVectors
+                                        - StartBulkPutItems
+                                        - TagResource
+                                        - TransactGetItems
+                                        - TransactWriteItems
+                                        - UntagResource
+                                        - UpdateContinuousBackups
+                                        - UpdateContributorInsights
+                                        - UpdateItem
+                                        - UpdateKinesisStreamingDestination
+                                        - UpdateTable
+                                        - UpdateTableReplicaAutoScaling
+                                        - UpdateTimeToLive
+                                    type: string
+                            required:
+                                - name
+                            type: object
+                        minItems: 1
+                        type: array
+                        uniqueItems: true
+                    tableClass:
+                        description: standard or standard_infrequent_access. Leave it out if either table class works.
+                        enum:
+                            - standard
+                            - standard_infrequent_access
+                        type: string
+                    tableName:
+                        description: The name of the table, from 3 to 255 characters. Leave it out to let the platform choose or create the table.
+                        maxLength: 255
+                        minLength: 3
+                        pattern: ^[a-zA-Z0-9_.-]+$
+                        type: string
+                    type:
+                        const: table
+                        description: Always table.
+                required:
+                    - operations
+                    - type
+                type: object
+            kind:
+                const: aws.dynamodb
+                description: Always aws.dynamodb.
+        required:
+            - interface
+            - kind
+        type: object
+      projection:
+        kind: object
+        required:
+            - interface
+        properties:
+            - name: interface
+              required: true
+              shape:
+                kind: object
+                required:
+                    - operations
+                properties:
+                    - name: billingMode
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: pay_per_request
+                              description: The table uses on-demand capacity and bills per request instead of provisioned capacity.
+                            - value: provisioned
+                              description: The table uses provisioned read and write capacity.
+                        description: |-
+                            How read and write capacity is billed and provided. Use provisioned for provisioned capacity, or pay_per_request for on-demand capacity. Leave it out if either mode works.
+
+                            provisioned or pay_per_request. Leave it out if either billing mode works.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/billingMode
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/billingMode
+                    - name: operations
+                      required: true
+                      shape:
+                        kind: array
+                        items:
+                            kind: object
+                            required:
+                                - name
+                            properties:
+                                - name: name
+                                  required: true
+                                  shape:
+                                    kind: scalar
+                                    scalar: string
+                                    values:
+                                        - value: BatchExecuteStatement
+                                          description: Run several PartiQL statements in one call, each against this table.
+                                        - value: BatchGetItem
+                                          description: Read several items from one or more tables in one call.
+                                        - value: BatchWriteItem
+                                          description: Put or delete several items in one or more tables in one call.
+                                        - value: CreateBackup
+                                          description: Create an on-demand backup of this table.
+                                        - value: DeleteItem
+                                          description: Delete one item from the table by its primary key.
+                                        - value: DeleteResourcePolicy
+                                          description: Remove the resource-based policy attached to this table.
+                                        - value: DeleteTable
+                                          description: Delete this table and all of its items.
+                                        - value: DescribeContinuousBackups
+                                          description: Read the point-in-time recovery and continuous backup status of this table.
+                                        - value: DescribeContributorInsights
+                                          description: Read the CloudWatch Contributor Insights status for this table or one of its indexes.
+                                        - value: DescribeKinesisStreamingDestination
+                                          description: Read whether this table sends change data to a Kinesis data stream.
+                                        - value: DescribeTable
+                                          description: Read the table's settings, key schema, indexes and status.
+                                        - value: DescribeTableReplicaAutoScaling
+                                          description: Read the auto scaling settings for this table's replicas.
+                                        - value: DescribeTimeToLive
+                                          description: Read whether Time to Live is enabled for this table.
+                                        - value: DisableKinesisStreamingDestination
+                                          description: Stop sending change data from this table to Kinesis.
+                                        - value: EnableKinesisStreamingDestination
+                                          description: Start sending change data from this table to Kinesis.
+                                        - value: ExecuteStatement
+                                          description: Run one PartiQL statement that reads or writes items in this table.
+                                        - value: ExecuteTransaction
+                                          description: Run a set of PartiQL statements as one all-or-nothing transaction.
+                                        - value: ExportTableToPointInTime
+                                          description: Export this table's data at a chosen point in time to an S3 bucket.
+                                        - value: GetItem
+                                          description: Read one item from the table by its primary key.
+                                        - value: GetResourcePolicy
+                                          description: Read the resource-based policy attached to this table.
+                                        - value: ListTagsOfResource
+                                          description: List the tags on this table.
+                                        - value: PutItem
+                                          description: Create an item, or replace an existing item in the table.
+                                        - value: PutResourcePolicy
+                                          description: Attach or replace the resource-based policy for this table.
+                                        - value: Query
+                                          description: Read items that share a partition key, optionally using a sort key condition.
+                                        - value: Scan
+                                          description: Read every item in the table, optionally filtering the results.
+                                        - value: SearchVectors
+                                          description: Run a similarity search over a vector index associated with this table.
+                                        - value: StartBulkPutItems
+                                          description: Start an asynchronous bulk load of items from Amazon S3 into this table.
+                                        - value: TagResource
+                                          description: Add or update tags on this table.
+                                        - value: TransactGetItems
+                                          description: Read items from one or more tables as one all-or-nothing transaction.
+                                        - value: TransactWriteItems
+                                          description: Put, update or delete items in one or more tables as one all-or-nothing transaction.
+                                        - value: UntagResource
+                                          description: Remove tags from this table.
+                                        - value: UpdateContinuousBackups
+                                          description: Enable or disable point-in-time recovery for this table.
+                                        - value: UpdateContributorInsights
+                                          description: Enable or disable CloudWatch Contributor Insights for this table or one of its indexes.
+                                        - value: UpdateItem
+                                          description: Change an existing item, or create a new item, in the table.
+                                        - value: UpdateKinesisStreamingDestination
+                                          description: Change how this table replicates change data to Kinesis.
+                                        - value: UpdateTable
+                                          description: Change this table's capacity, indexes, streams or other settings.
+                                        - value: UpdateTableReplicaAutoScaling
+                                          description: Change the auto scaling settings for this table's replicas.
+                                        - value: UpdateTimeToLive
+                                          description: Enable or disable Time to Live for this table.
+                                    description: The name of a DynamoDB operation that works on one table, such as GetItem or Query.
+                                    provenance:
+                                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                        jsonPointer: /properties/interface/properties/operations/items/properties/name
+                                  provenance:
+                                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                    jsonPointer: /properties/interface/properties/operations/items/properties/name
+                            description: One operation, given by its name. No other fields are allowed.
+                            provenance:
+                                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                                jsonPointer: /properties/interface/properties/operations/items
+                        constraints:
+                            minItems: 1
+                            uniqueItems: true
+                        description: |-
+                            The DynamoDB operations that your workload calls on this table. List each one once. The platform works out the AWS permissions that they need.
+
+                            The operations that your workload calls on this table. List at least one, each one once. Patterns are not allowed.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/operations
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/operations
+                    - name: tableClass
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        values:
+                            - value: standard
+                              description: The table uses the Standard table class for data that is accessed often.
+                            - value: standard_infrequent_access
+                              description: The table uses the Standard-Infrequent Access table class for data that is accessed less often.
+                        description: |-
+                            The storage class of the table. Use standard for data that is accessed often, or standard_infrequent_access for data that is accessed less often. Leave it out if either class works.
+
+                            standard or standard_infrequent_access. Leave it out if either table class works.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/tableClass
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/tableClass
+                    - name: tableName
+                      shape:
+                        kind: scalar
+                        scalar: string
+                        constraints:
+                            maxLength: 255
+                            minLength: 3
+                            pattern: ^[a-zA-Z0-9_.-]+$
+                        description: |-
+                            The name of the table, if your workload needs one fixed table. Leave it out to let the platform choose or create the table.
+
+                            The name of the table, from 3 to 255 characters. Leave it out to let the platform choose or create the table.
+                        provenance:
+                            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                            jsonPointer: /properties/interface/properties/tableName
+                      provenance:
+                        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                        jsonPointer: /properties/interface/properties/tableName
+                description: |-
+                    Your workload uses one DynamoDB table that already exists. It reads and writes items, queries
+                    or scans the table, uses PartiQL and transactions, or changes the table's settings.
+
+                    Example: a service that reads one item to serve a product page and updates it when stock
+                    changes.
+
+                    ```condition
+                    kind: aws.dynamodb
+                    interface:
+                      type: table
+                      operations:
+                        - name: GetItem
+                        - name: UpdateItem
+                    ```
+
+                    The DynamoDB table that your workload uses. Every setting that you write must be true for the real table.
+                provenance:
+                    owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                    extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                    coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                    jsonPointer: /properties/interface
+              provenance:
+                owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+                extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+                coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+                jsonPointer: /properties/interface
+        description: A table Condition is for aws.dynamodb and lists at least one operation on one existing table, each one once.
+        provenance:
+            owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+            extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+            coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
+      provenance:
+        owner: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml
+        extensionSha256: 4bda5efb086d6989eac1715376767d8473fcf8855739bf12885c3d76fd8c234b
+        coordinate: https://runtimeconditions.io/extensions/aws/dynamodb/0.1.0/runtimeconditions.extension.yaml#schema:aws-dynamodb-table-interface
